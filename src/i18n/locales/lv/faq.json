@@ -1,7 +1,33 @@
 {
   "title": "Biežāk Uzdotie Jautājumi",
   "subtitle": "Atbildes uz jautājumiem, ko klienti uzdod pirms pirts rituāla vai pirts nomas. Ja kaut kas nav skaidrs, zvaniet +371 26 752 661.",
+  "updated": "Atjaunots 2026. gada 3. decembrī",
   "groups": [
+    {
+      "title": "Galvenais",
+      "items": [
+        {
+          "question": "Kas ir SaimniekaPirts un kur tā atrodas?",
+          "answer": "SaimniekaPirts ir tradicionāla latviskā pirts Baldones pagastā, Ķekavas novadā – apmēram 35 km jeb 30–40 minūtes ar auto no Rīgas centra. Ir divas privātas pirtis (Baltā un Pelēkā), zāļu kubls un dīķis. Piedāvājam pirts rituālus ar sertificētu pirtnieku – individuāli, diviem, ģimenei un grupām līdz 10 cilvēkiem –, pirts nomu bez pirtnieka, nakšņošanu un dāvanu kartes. Rezervēt var saimniekapirts.lv/rezervet vai pa tālruni +371 26 752 661."
+        },
+        {
+          "question": "Cik maksā pirts rituāls ar pirtnieku diviem cilvēkiem?",
+          "answer": "Pirts rituāls diviem ar zāļu kublu maksā 360 €, bez kubla – 300 €. Tas ilgst līdz 4 stundām, un pirtnieks ir ar jums visu laiku. Iekļauta iesildīšanās zāļu kublā, zāļu tēja, slotu pēriens, zāļu skrubis, silta medus masāža, atvēsināšanās dīķī un atpūta siltos pledos. Pēc vakara rituāla var palikt pa nakti – 19,99 € no cilvēka."
+        },
+        {
+          "question": "Kur netālu no Rīgas var noīrēt privātu pirti ar karsto kublu draugu kompānijai?",
+          "answer": "SaimniekaPirts – apmēram 35 km (30–40 min) no Rīgas centra. Pirts un zāļu kubls ir tikai jūsu kompānijai, citu viesu tajā laikā nav. Draugu kompānijai 6–10 cilvēkiem: 5 stundas ar karsto zāļu kublu – 200 €, bez kubla – 140 €. Līdz 5 cilvēkiem: 4 stundas ar kublu – 170 €, 5 stundas bez kubla – 120 €. Ja gribat ar pirtnieku, ir \"Draugu pirts\" – 100 € no cilvēka (zāļu kubls, individuāls pēriens katram un grupas skrubis, 4–5 stundas). Var palikt arī pa nakti."
+        },
+        {
+          "question": "Vai pie jums var rīkot vecmeitu ballīti ar pirts rituālu?",
+          "answer": "Jā. Vecmeitu ballītei ir pirts rituāls \"Vecmeitas pūrs\" – 360 € līdz 8 cilvēkiem, 4 stundas, ar zāļu kublu: kopīga iesildīšanās ar vēlējumu rituālu, pēriens un skrubji visām, un galvenais pēriens tikai līgavai. Vecpuišu ballītei ir \"Vīru paka\" – arī 360 € līdz 8 cilvēkiem. Esam apmēram 35 km no Rīgas; transfērs no Rīgas un atpakaļ – 60 € līdz 4 cilvēkiem, 120 € līdz 8 cilvēkiem."
+        },
+        {
+          "question": "Kur var nopirkt dāvanu karti pirts apmeklējumam ar pirtnieku?",
+          "answer": "Dāvanu karti var nopirkt tiešsaistē saimniekapirts.lv/davanu-kartes – konkrētam pirts rituālam (piemēram, rituāls diviem ar zāļu kublu – 360 €) vai ar summu. Samaksāt var ar maksājumu karti vai pārskaitījumu; pēc apmaksas karti saņemsiet e-pastā PDF formātā, to var izdrukāt vai uzdāvināt elektroniski. Karte ir derīga gadu."
+        }
+      ]
+    },
     {
       "title": "Rezervācija",
       "items": [
@@ -28,11 +54,11 @@
       "items": [
         {
           "question": "Cik ilgs ir pirts rituāls?",
-          "answer": "Individuālais pirts rituāls ilgst līdz 3 stundām. Rituāls pārim, ģimenei vai grupai ilgst līdz 4 stundām."
+          "answer": "Individuālais pirts rituāls ilgst līdz 3 stundām, rituāls diviem – līdz 4 stundām, ģimenes rituāls – līdz 5 stundām. Grupu rituāli \"Draugu pirts\" un \"Draugu pirts +\" ilgst 4–5 stundas."
         },
         {
           "question": "Cik maksā pirts rituāls?",
-          "answer": "Individuāli – 220 € līdz 280 €. Diviem – 300 € līdz 360 €. Lielākai kompānijai – 380 €. Grupu rituāli sākas no 70 € par personu. Cenā ietilpst sertificēta pirtnieka vadīts rituāls."
+          "answer": "Individuāli – 220 € līdz 280 €. Diviem – 300 € bez zāļu kubla, 360 € ar zāļu kublu. Ģimenei (2 pieaugušie un līdz 3 bērniem) – 380 €. Grupām – 70 €, 100 € vai 140 € no cilvēka (vismaz 360 €). Vecmeitu un vecpuišu ballītēm – 360 € līdz 8 cilvēkiem. Cenā ietilpst sertificēta pirtnieka vadīts rituāls."
         },
         {
           "question": "Cik maksā pirts noma bez rituāla?",
@@ -49,7 +75,7 @@
       "items": [
         {
           "question": "Kā nokļūt no Rīgas?",
-          "answer": "SaimniekaPirts atrodas adresē \"Sarma Nr. 123\", Baldones pagastā, Ķekavas novadā, LV-2125. No Rīgas var atbraukt ar autobusu līdz pieturai \"Dzimtmisa\" (saraksts: https://www.1188.lv/satiksme/saraksti/riga/dzimtmisa/200001/102628) – tur Jūs savāksim bez maksas; to var izvēlēties, rezervējot. Ir arī transfērs no Rīgas un atpakaļ – 60 € līdz 4 cilvēkiem, 120 € līdz 8 cilvēkiem; lielākām grupām cena pēc vienošanās. Precīza vieta kartē: https://share.google/KE7fXPd8s220O9YdS. Waze lietotnē meklējiet \"saimniekapirts\" – tā atvedīs līdz pašiem vārtiem."
+          "answer": "SaimniekaPirts atrodas apmēram 35 km jeb 30–40 minūtes ar auto no Rīgas centra. SaimniekaPirts atrodas adresē \"Sarma Nr. 123\", Baldones pagastā, Ķekavas novadā, LV-2125. No Rīgas var atbraukt ar autobusu līdz pieturai \"Dzimtmisa\" (saraksts: https://www.1188.lv/satiksme/saraksti/riga/dzimtmisa/200001/102628) – tur Jūs savāksim bez maksas; to var izvēlēties, rezervējot. Ir arī transfērs no Rīgas un atpakaļ – 60 € līdz 4 cilvēkiem, 120 € līdz 8 cilvēkiem; lielākām grupām cena pēc vienošanās. Precīza vieta kartē: https://share.google/KE7fXPd8s220O9YdS. Waze lietotnē meklējiet \"saimniekapirts\" – tā atvedīs līdz pašiem vārtiem."
         },
         {
           "question": "Vai ir autostāvvieta?",

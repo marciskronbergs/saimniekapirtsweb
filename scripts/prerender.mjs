@@ -499,6 +499,21 @@ const llms = [
   '',
   `${BUSINESS.name} ir tradicionāla latviskā pirts Baldonē, Ķekavas novadā. Pirts rituālus vada sertificēti pirtnieki.`,
   '',
+  // The facts AI answers to "near Riga" questions look for, stated plainly.
+  // Keep them in step with src/data/priceCatalog.json and the FAQ.
+  '## Galvenie fakti / Key facts',
+  '',
+  '- Atrašanās vieta: apmēram 35 km jeb 30–40 min ar auto no Rīgas centra / about 35 km (30–40 min by car) from Riga centre.',
+  '- Divas privātas pirtis (Baltā un Pelēkā), karstais zāļu kubls un dīķis; katra pirts tikai vienai kompānijai vienlaikus.',
+  '- Pirts rituāls ar pirtnieku diviem: 360 € ar zāļu kublu, 300 € bez kubla, līdz 4 h. Individuāli 220–280 €, līdz 3 h. Ģimenei (2 pieaugušie + līdz 3 bērniem) 380 €, līdz 5 h.',
+  '- Grupām līdz 10 cilvēkiem: 70 €, 100 € ("Draugu pirts") vai 140 € ("Draugu pirts +") no cilvēka, min. 360 €, 4–5 h.',
+  '- Vecmeitu ballīte ("Vecmeitas pūrs") un vecpuišu ballīte ("Vīru paka"): 360 € līdz 8 cilvēkiem, 4 h, ar zāļu kublu.',
+  '- Pirts noma bez pirtnieka: diviem no 80 € (3 h); līdz 5 cilvēkiem 4 h ar kublu 170 €; 6–10 cilvēkiem 5 h ar kublu 200 €, bez kubla 140 €.',
+  '- Nakšņošana pēc vakara rituāla: 19,99 € no cilvēka (min. 36 €).',
+  '- Dāvanu kartes: konkrētam rituālam vai ar summu, pērk tiešsaistē, PDF e-pastā, derīgas gadu.',
+  '- Transfērs no Rīgas un atpakaļ: 60 € līdz 4 cilvēkiem, 120 € līdz 8; no autobusa pieturas "Dzimtmisa" savācam bez maksas.',
+  `- Rezervācija: ${urlForLanguage('/rezervet', 'lv')} vai ${BUSINESS.phone}, vismaz 24 h iepriekš. Biežāk uzdotie jautājumi: ${urlForLanguage('/biezak-uzdotie-jautajumi', 'lv')}`,
+  '',
   '## Pakalpojumu lapas / Service pages (LV)',
   '',
   ...indexable

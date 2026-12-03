@@ -19,7 +19,7 @@ export const seoData: Record<string, PageSEO> = {
   '/': {
     lv: {
       title: 'SaimniekaPirts - Tradicionālie Pirts Rituāli un Noma',
-      description: 'Izbaudi autentiskos latviešu pirts rituālus ar sertificētiem pirtniekiem. Privāta pirts noma, zāļu kubli un īpaši pasākumi dabas sirdī.',
+      description: 'Latviskie pirts rituāli ar sertificētu pirtnieku ~35 km (30–40 min) no Rīgas centra, Baldonē. Privāta pirts noma ar zāļu kublu, nakšņošana un dāvanu kartes.',
       keywords: 'pirts rituāli, pirts noma, zāļu kubls, tradicionālā pirts, pirtnieks, latvijas wellness, saimniekapirts, pirts piedzīvojumi',
       ogTitle: 'SaimniekaPirts - Tradicionālie Pirts Rituāli',
       ogDescription: 'Izbaudi autentiskos latviešu pirts rituālus ar sertificētiem pirtniekiem. Privāta pirts noma, zāļu kubli un īpaši pasākumi.',
@@ -28,7 +28,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     en: {
       title: 'SaimniekaPirts - Traditional Sauna Rituals & Rental',
-      description: 'Experience authentic Latvian sauna rituals with certified sauna masters. Private sauna rental, herbal hot tubs & special events in nature.',
+      description: 'Latvian sauna rituals with a certified sauna master, ~35 km (30–40 min) from Riga centre in Baldone. Private sauna rental with a herbal hot tub, overnight stays and gift cards.',
       keywords: 'sauna rituals, sauna rental, herbal hot tub, traditional sauna, sauna master, latvia wellness, saimniekapirts, sauna experiences',
       ogTitle: 'SaimniekaPirts - Traditional Sauna Rituals',
       ogDescription: 'Experience authentic Latvian sauna rituals with certified sauna masters. Private sauna rental, herbal hot tubs & special events.',
@@ -37,7 +37,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     ru: {
       title: 'SaimniekaPirts – банные ритуалы с пармастером и аренда бани под Ригой',
-      description: 'Настоящие латышские банные ритуалы с сертифицированным пармастером: парение вениками, травяной чан, пруд. Аренда бани и ночёвка на природе под Ригой.',
+      description: 'Латышские банные ритуалы с сертифицированным пармастером в ~35 км (30–40 мин) от центра Риги, в Балдоне. Аренда бани с травяным чаном, ночёвка и подарочные карты.',
       keywords: 'баня рига, баня под ригой, банный ритуал, пармастер, парение вениками, аренда бани, травяной чан, латышская баня, saimniekapirts',
       ogTitle: 'SaimniekaPirts – латышские банные ритуалы',
       ogDescription: 'Банные ритуалы с сертифицированным пармастером, аренда бани, травяной чан и ночёвка на природе под Ригой.',
@@ -48,7 +48,7 @@ export const seoData: Record<string, PageSEO> = {
   '/pirts-rituali': {
     lv: {
       title: 'Pirts Rituāli - Tradicionālā Latviskā Pirts Pieredze',
-      description: 'Sertificētu pirtnieku vadīti pirts rituāli individuāli, diviem vai ģimenei. Zāļu kubli, pērieni un atjaunojošas procedūras.',
+      description: 'Pirts rituāls ar sertificētu pirtnieku ~35 km no Rīgas: individuāli 220–280 €, diviem 300–360 €, ģimenei 380 €. Zāļu kubls, pēriens, medus masāža un dīķis.',
       keywords: 'pirts rituāls, pirtnieks, pēriens, zāļu kubls, tradicionālā pirts, latviskā pirts, pirts procedūras, relaksācija',
       ogTitle: 'Pirts Rituāli - Tradicionālā Latviskā Pirts',
       ogDescription: 'Sertificētu pirtnieku vadīti pirts rituāli individuāli, diviem vai ģimenei. Zāļu kubli, pērieni un atjaunojošas procedūras.',
@@ -57,7 +57,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     en: {
       title: 'Sauna Rituals - Traditional Latvian Sauna Experience',
-      description: 'Certified sauna master-led rituals for individuals, couples or families. Herbal hot tubs, sauna whisking and rejuvenating treatments.',
+      description: 'Sauna ritual with a certified sauna master ~35 km from Riga: for one €220–280, for two €300–360, for a family €380. Herbal hot tub, whisking, honey massage and a pond.',
       keywords: 'sauna ritual, sauna master, sauna whisking, herbal hot tub, traditional sauna, latvian sauna, sauna treatments, relaxation',
       ogTitle: 'Sauna Rituals - Traditional Latvian Sauna',
       ogDescription: 'Certified sauna master-led rituals for individuals, couples or families. Herbal hot tubs, sauna whisking and rejuvenating treatments.',
@@ -66,7 +66,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     ru: {
       title: 'Банный ритуал с пармастером – традиционная латышская баня',
-      description: 'Банные ритуалы с сертифицированным пармастером для одного, для двоих или для семьи: травяной чан, парение вениками, скраб, медовый массаж и пруд.',
+      description: 'Банный ритуал с сертифицированным пармастером в ~35 км от Риги: для одного 220–280 €, для двоих 300–360 €, для семьи 380 €. Травяной чан, парение, медовый массаж, пруд.',
       keywords: 'банный ритуал, пармастер, парение вениками, баня с вениками, травяной чан, латышская баня, банные процедуры, баня рига',
       ogTitle: 'Банный ритуал с пармастером',
       ogDescription: 'Ритуал для одного, для двоих или для семьи: травяной чан, парение вениками, скраб, медовый массаж и пруд.',
@@ -77,7 +77,7 @@ export const seoData: Record<string, PageSEO> = {
   '/grupu-rituali': {
     lv: {
       title: 'Grupu Pirts Rituāli - Draugu un Kolēģu Piedzīvojumi',
-      description: 'Pirts rituāli grupām līdz 10 personām. Dažādi pakalpojumu līmeņi - no draugu pirts līdz pilnam meistara rituālam.',
+      description: 'Pirts rituāli draugu un kolēģu grupām līdz 10 cilvēkiem ~35 km no Rīgas: no 70 € no cilvēka; "Draugu pirts" 100 €, "Draugu pirts +" 140 € (min. 360 €), 4–5 h.',
       keywords: 'grupu pirts, draugu pirts, kolēģu pasākumi, grupu rituāli, pirts meistars, komandas saliedēšana, grupu atpūta',
       ogTitle: 'Grupu Pirts Rituāli - Draugu Piedzīvojumi',
       ogDescription: 'Pirts rituāli grupām līdz 10 personām. Dažādi pakalpojumu līmeņi - no draugu pirts līdz pilnam meistara rituālam.',
@@ -86,7 +86,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     en: {
       title: 'Group Sauna Rituals - Friends & Colleagues Experiences',
-      description: 'Sauna rituals for groups up to 10 people. Various service levels - from friends sauna to full master ritual experiences.',
+      description: 'Sauna rituals for groups of friends and colleagues of up to 10, ~35 km from Riga: from €70 per person; Friends sauna €100, Friends sauna + €140 (min. €360), 4–5 h.',
       keywords: 'group sauna, friends sauna, corporate events, group rituals, sauna master, team building, group relaxation',
       ogTitle: 'Group Sauna Rituals - Friends Experiences',
       ogDescription: 'Sauna rituals for groups up to 10 people. Various service levels - from friends sauna to full master ritual experiences.',
@@ -95,7 +95,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     ru: {
       title: 'Банные ритуалы для компании – баня с друзьями и коллегами',
-      description: 'Банные программы для компании с пармастером: от совместного скраба и травяного чана до индивидуального парения для каждого. От 70 € с человека.',
+      description: 'Банные ритуалы для компаний до 10 человек в ~35 км от Риги: от 70 € с человека; «Баня с друзьями» 100 €, «Баня с друзьями +» 140 € (мин. 360 €), 4–5 ч.',
       keywords: 'баня для компании, баня с друзьями, корпоратив в бане, групповой банный ритуал, пармастер, тимбилдинг',
       ogTitle: 'Банные ритуалы для компании',
       ogDescription: 'Банные программы для друзей и коллег с пармастером – от 70 € с человека.',
@@ -106,7 +106,7 @@ export const seoData: Record<string, PageSEO> = {
   '/pirts-noma': {
     lv: {
       title: 'Pirts Noma - Privāta Pirts ar vai bez Zāļu Kubla',
-      description: 'Iznomā Balto vai Pelēko pirti privātai atpūtai. Iespēja pievienot zāļu kublu. Ideāli ģimenēm un draugu kompānijām.',
+      description: 'Privāta pirts ar karsto zāļu kublu draugu kompānijai ~35 km no Rīgas: 6–10 cilvēkiem 5 h ar kublu 200 €, līdz 5 cilvēkiem 170 €, diviem no 80 €.',
       keywords: 'pirts noma, privāta pirts, baltā pirts, pelēkā pirts, zāļu kubls, pirts īre, ģimenes atpūta, draugu pasākumi',
       ogTitle: 'Pirts Noma - Privāta Pirts Atpūta',
       ogDescription: 'Iznomā Balto vai Pelēko pirti privātai atpūtai. Iespēja pievienot zāļu kublu. Ideāli ģimenēm un draugu kompānijām.',
@@ -115,7 +115,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     en: {
       title: 'Sauna Rental - Private Sauna with or without Hot Tub',
-      description: 'Rent the White or Grey sauna for private relaxation. Option to add herbal hot tub. Perfect for families and friend groups.',
+      description: 'Private sauna with a hot herbal tub for a group of friends ~35 km from Riga: 6–10 people, 5 h with the tub €200; up to 5 people €170; for two from €80.',
       keywords: 'sauna rental, private sauna, white sauna, grey sauna, herbal hot tub, sauna hire, family relaxation, friend events',
       ogTitle: 'Sauna Rental - Private Sauna Relaxation',
       ogDescription: 'Rent the White or Grey sauna for private relaxation. Option to add herbal hot tub. Perfect for families and friend groups.',
@@ -124,7 +124,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     ru: {
       title: 'Аренда бани под Ригой – с травяным чаном или без',
-      description: 'Аренда Белой или Серой бани для отдыха с семьёй и друзьями. Травяной чан по желанию, веники и скрабы. От 80 € за 3 часа.',
+      description: 'Частная баня с горячим травяным чаном для компании друзей в ~35 км от Риги: 6–10 человек, 5 ч с чаном 200 €; до 5 человек 170 €; для двоих от 80 €.',
       keywords: 'аренда бани, баня в аренду, частная баня, баня с чаном, белая баня, серая баня, баня рига, баня на природе',
       ogTitle: 'Аренда бани под Ригой',
       ogDescription: 'Белая или Серая баня для отдыха с семьёй и друзьями, травяной чан по желанию.',
@@ -164,7 +164,7 @@ export const seoData: Record<string, PageSEO> = {
   '/vecmeitas-purs': {
     lv: {
       title: 'Vecmeitas Pūrs - Tradicionālā Vecmeitu Ballīte Pirtī',
-      description: 'Īpašs pirts rituāls vecmeitu ballītei ar tradicionāliem elementiem. Līgavas skaistumkopšana un draudzeņu saliedēšana.',
+      description: 'Vecmeitu ballīte ar pirts rituālu ~35 km no Rīgas: "Vecmeitas pūrs" līdz 8 cilvēkiem – 360 €, 4 h, ar zāļu kublu, vēlējumu rituālu un pērienu līgavai.',
       keywords: 'vecmeitas pūrs, vecmeitu ballīte, līgavas rituāls, tradicionālā pirts, skaistumkopšana, draudzeņu pasākums',
       ogTitle: 'Vecmeitas Pūrs - Tradicionālā Vecmeitu Ballīte',
       ogDescription: 'Īpašs pirts rituāls vecmeitu ballītei ar tradicionāliem elementiem. Līgavas skaistumkopšana un draudzeņu saliedēšana.',
@@ -173,7 +173,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     en: {
       title: 'Bachelorette Sauna - Traditional Bachelorette Party',
-      description: 'Special sauna ritual for bachelorette parties with traditional elements. Bride beauty treatments and friends bonding experience.',
+      description: 'Bachelorette party with a sauna ritual ~35 km from Riga: Vecmeitas pūrs for up to 8 people – €360, 4 h, with the herbal hot tub, a wish ritual and whisking for the bride.',
       keywords: 'bachelorette sauna, bachelorette party, bride ritual, traditional sauna, beauty treatments, friends event',
       ogTitle: 'Bachelorette Sauna - Traditional Bachelorette Party',
       ogDescription: 'Special sauna ritual for bachelorette parties with traditional elements. Bride beauty treatments and friends bonding.',
@@ -182,7 +182,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     ru: {
       title: 'Девичник в бане – банный ритуал для невесты и подруг',
-      description: 'Девичник в бане с пармастером: обряд пожеланий, парение вениками и уход для невесты, скрабы и травяной чан для подруг. До 8 человек.',
+      description: 'Девичник в бане с пармастером в ~35 км от Риги: «Vecmeitas pūrs» до 8 человек – 360 €, 4 ч, травяной чан, обряд пожеланий и парение для невесты.',
       keywords: 'девичник в бане, девичник рига, ритуал для невесты, банный девичник, спа девичник',
       ogTitle: 'Девичник в бане',
       ogDescription: 'Банный ритуал для невесты и подруг: парение вениками, скрабы и травяной чан.',
@@ -251,7 +251,7 @@ export const seoData: Record<string, PageSEO> = {
   '/davanu-kartes': {
     lv: {
       title: 'Dāvanu Kartes - Perfekta Dāvana Pirts Piedzīvojumiem',
-      description: 'Iegādājies dāvanu karti pirts rituāliem un nomai. Izvēlies konkrētu rituālu vai pielāgotu vērtību. Tūlītēja piegāde uz e-pastu.',
+      description: 'Dāvanu karte pirts apmeklējumam ar pirtnieku: konkrētam rituālam (diviem ar zāļu kublu – 360 €) vai ar summu. Pērc tiešsaistē, pēc apmaksas PDF e-pastā, derīga gadu.',
       keywords: 'dāvanu karte, pirts dāvana, rituālu dāvana, pirts vouchers, dāvanu sertifikāts, pirts piedzīvojumu dāvana',
       ogTitle: 'Dāvanu Kartes - Perfekta Pirts Dāvana',
       ogDescription: 'Iegādājies dāvanu karti pirts rituāliem un nomai. Izvēlies konkrētu rituālu vai pielāgotu vērtību.',
@@ -260,7 +260,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     en: {
       title: 'Gift Cards - Perfect Gift for Sauna Experiences',
-      description: 'Purchase gift cards for sauna rituals and rentals. Choose specific rituals or custom values. Instant delivery to email.',
+      description: 'Gift card for a sauna visit with a sauna master: for a chosen ritual (for two with the herbal hot tub – €360) or any amount. Buy online, PDF by email once paid, valid for a year.',
       keywords: 'gift card, sauna gift, ritual gift, sauna vouchers, gift certificate, sauna experience gift',
       ogTitle: 'Gift Cards - Perfect Sauna Gift',
       ogDescription: 'Purchase gift cards for sauna rituals and rentals. Choose specific rituals or custom values.',
@@ -269,7 +269,7 @@ export const seoData: Record<string, PageSEO> = {
     },
     ru: {
       title: 'Подарочная карта на банный ритуал – лучший подарок',
-      description: 'Подарочные карты на банные ритуалы и аренду бани: выберите ритуал или сумму. Оплата картой онлайн – подарочная карта сразу на e-mail.',
+      description: 'Подарочная карта на баню с пармастером: на конкретный ритуал (для двоих с чаном – 360 €) или на сумму. Покупка онлайн, после оплаты PDF на e-mail, действует год.',
       keywords: 'подарочная карта баня, подарочный сертификат баня, подарок банный ритуал, сертификат пармастер, подарок рига',
       ogTitle: 'Подарочная карта на банный ритуал',
       ogDescription: 'Подарочные карты на банные ритуалы и аренду бани – ритуал или сумма на выбор.',

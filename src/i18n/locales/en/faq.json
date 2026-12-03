@@ -1,7 +1,33 @@
 {
   "title": "Frequently Asked Questions",
   "subtitle": "Answers to what guests ask before booking a sauna ritual or renting the sauna. If anything is unclear, call +371 26 752 661.",
+  "updated": "Updated 3 December 2026",
   "groups": [
+    {
+      "title": "The essentials",
+      "items": [
+        {
+          "question": "What is SaimniekaPirts and where is it?",
+          "answer": "SaimniekaPirts is a traditional Latvian sauna in Baldone parish, Ķekava municipality – about 35 km, or 30–40 minutes by car, from Riga centre. There are two private saunas (the White and the Grey), a herbal hot tub and a pond. We offer sauna rituals with a certified sauna master – for one, for two, for families and for groups of up to 10 –, sauna rental without a sauna master, overnight stays and gift cards. Book at saimniekapirts.lv/en/rezervet or call +371 26 752 661."
+        },
+        {
+          "question": "How much does a sauna ritual with a sauna master cost for two people?",
+          "answer": "A sauna ritual for two with the herbal hot tub costs €360, without the tub €300. It lasts up to 4 hours, and the sauna master is with you the whole time. It includes warming up in the herbal hot tub, herbal tea, whisking, a herbal scrub, a warm honey massage, a dip in the cool pond and rest in warm blankets. After an evening ritual you can stay the night – €19.99 per person."
+        },
+        {
+          "question": "Where near Riga can a group of friends rent a private sauna with a hot tub?",
+          "answer": "At SaimniekaPirts, about 35 km (30–40 min) from Riga centre. The sauna and the herbal hot tub are for your group only; there are no other guests at that time. For 6–10 people: 5 hours with the hot herbal tub – €200, without the tub – €140. Up to 5 people: 4 hours with the tub – €170, 5 hours without the tub – €120. With a sauna master there is the \"Friends' sauna\" – €100 per person (herbal hot tub, individual whisking for everyone and a shared scrub, 4–5 hours). You can stay the night too."
+        },
+        {
+          "question": "Can we have a bachelorette party with a sauna ritual?",
+          "answer": "Yes. For a bachelorette party there is the \"Vecmeitas pūrs\" sauna ritual – €360 for up to 8 people, 4 hours, with the herbal hot tub: warming up together with a wish-making ritual, whisking and scrubs for everyone, and the main whisking just for the bride. For a bachelor party there is the \"Vīru paka\" – also €360 for up to 8 people. We are about 35 km from Riga; a transfer from Riga and back costs €60 for up to 4 people, €120 for up to 8."
+        },
+        {
+          "question": "Where can I buy a gift card for a sauna visit with a sauna master?",
+          "answer": "You can buy a gift card online at saimniekapirts.lv/en/davanu-kartes – for a chosen sauna ritual (for example, the ritual for two with the herbal hot tub – €360) or for any amount. Pay by card or bank transfer; once it is paid, the card comes by email as a PDF that you can print or give electronically. The card is valid for a year."
+        }
+      ]
+    },
     {
       "title": "Booking",
       "items": [
@@ -28,11 +54,11 @@
       "items": [
         {
           "question": "How long does a sauna ritual last?",
-          "answer": "An individual sauna ritual lasts up to 3 hours. A ritual for a couple, a family or a group lasts up to 4 hours."
+          "answer": "An individual sauna ritual lasts up to 3 hours, a ritual for two up to 4 hours and a family ritual up to 5 hours. The group rituals \"Friends' sauna\" and \"Friends' sauna +\" last 4–5 hours."
         },
         {
           "question": "How much does a sauna ritual cost?",
-          "answer": "For one person, €220 to €280. For two, €300 to €360. For a larger party, €380. Group rituals start at €70 per person. The price includes the ritual led by a certified sauna master."
+          "answer": "For one person, €220 to €280. For two, €300 without the herbal hot tub, €360 with it. For a family (2 adults and up to 3 children), €380. For groups, €70, €100 or €140 per person (at least €360). Bachelorette and bachelor parties: €360 for up to 8 people. The price includes the ritual led by a certified sauna master."
         },
         {
           "question": "How much does it cost to rent the sauna without a ritual?",
@@ -49,7 +75,7 @@
       "items": [
         {
           "question": "How do I get there from Riga?",
-          "answer": "SaimniekaPirts is at \"Sarma Nr. 123\", Baldone parish, Ķekava municipality, LV-2125, Latvia. From Riga you can take the bus to the \"Dzimtmisa\" stop (timetable: https://www.1188.lv/en/transport/schedules/riga/dzimtmisa/200001/102628) – we collect you there free of charge; choose it when booking. There is also a transfer from Riga and back – €60 for up to 4 people, €120 for up to 8; for larger groups the price is agreed separately. Exact location on the map: https://share.google/KE7fXPd8s220O9YdS. In Waze, search for \"saimniekapirts\" – it takes you right to the gate."
+          "answer": "SaimniekaPirts is about 35 km, or 30–40 minutes by car, from Riga centre. SaimniekaPirts is at \"Sarma Nr. 123\", Baldone parish, Ķekava municipality, LV-2125, Latvia. From Riga you can take the bus to the \"Dzimtmisa\" stop (timetable: https://www.1188.lv/en/transport/schedules/riga/dzimtmisa/200001/102628) – we collect you there free of charge; choose it when booking. There is also a transfer from Riga and back – €60 for up to 4 people, €120 for up to 8; for larger groups the price is agreed separately. Exact location on the map: https://share.google/KE7fXPd8s220O9YdS. In Waze, search for \"saimniekapirts\" – it takes you right to the gate."
         },
         {
           "question": "Is there parking?",

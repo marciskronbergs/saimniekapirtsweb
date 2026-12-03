@@ -49,6 +49,8 @@ const FaqPage = () => {
             <p className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
               {t('subtitle')}
             </p>
+            {/* AI assistants weigh how fresh an answer is; say when these were last checked. */}
+            <p className="mt-6 text-sm text-gray-400">{t('updated')}</p>
           </div>
 
           <div className="max-w-4xl mx-auto space-y-10">
