@@ -505,7 +505,7 @@ const llms = [
   '',
   '- Atrašanās vieta: apmēram 35 km jeb 30–40 min ar auto no Rīgas centra / about 35 km (30–40 min by car) from Riga centre.',
   '- Divas privātas pirtis (Baltā un Pelēkā), karstais zāļu kubls un dīķis; katra pirts tikai vienai kompānijai vienlaikus.',
-  '- Pirts rituāls ar pirtnieku diviem: 360 € ar zāļu kublu, 300 € bez kubla, līdz 4 h. Individuāli 220–280 €, līdz 3 h. Ģimenei (2 pieaugušie + līdz 3 bērniem) 380 €, līdz 5 h.',
+  '- Pirts rituāls ar pirtnieku diviem: 360 € ar zāļu kublu, 300 € bez kubla, līdz 4 h. Individuāli 220–280 €, līdz 3 h. Ģimenei (2 pieaugušie + līdz 3 bērniem līdz 13 g.) 380 €, līdz 5 h.',
   '- Grupām līdz 10 cilvēkiem: 70 €, 100 € ("Draugu pirts") vai 140 € ("Draugu pirts +") no cilvēka, min. 360 €, 4–5 h.',
   '- Vecmeitu ballīte ("Vecmeitas pūrs") un vecpuišu ballīte ("Vīru paka"): 360 € līdz 8 cilvēkiem, 4 h, ar zāļu kublu.',
   '- Pirts noma bez pirtnieka: diviem no 80 € (3 h); līdz 5 cilvēkiem 4 h ar kublu 170 €; 6–10 cilvēkiem 5 h ar kublu 200 €, bez kubla 140 €.',
