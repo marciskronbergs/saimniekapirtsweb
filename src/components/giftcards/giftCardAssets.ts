@@ -15,7 +15,11 @@ export const fontFaces = FONTS
     `@font-face{font-family:'${family}';src:url('${fontUrl(file)}') format('woff2');font-weight:${weight};font-style:${style};font-display:swap}`)
   .join('');
 
-const CARDS = ['/giftcard/card_front.jpg', '/giftcard/card_back.jpg', '/giftcard/value_front.jpg', '/giftcard/light_back.jpg', '/giftcard/logo_on_light.png'];
+const CARDS = [
+  '/giftcard/card_front.jpg', '/giftcard/card_back.jpg', '/giftcard/value_front.jpg', '/giftcard/light_back.jpg', '/giftcard/logo_on_light.png',
+  // The Christmas card, sent in December and January.
+  '/giftcard/xmas_front.jpg', '/giftcard/xmas_back.jpg',
+];
 const PHOTOS = {
   value: CARDS,
   ritual: [

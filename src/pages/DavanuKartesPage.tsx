@@ -16,6 +16,8 @@ import { useContactCheck, ContactCheckNotice } from '../components/popup/Contact
 import { companyForBooking, type CompanyEntry } from '../components/popup/companyEntry';
 import { goToCardPayment, useCardPayments } from '../lib/cardPayments';
 import GiftCardPreview from '../components/giftcards/GiftCardPreview';
+import XmasBanner from '../components/giftcards/XmasBanner';
+import { christmasSeason } from '../lib/giftCardText';
 import { preloadGiftCard } from '../components/giftcards/giftCardAssets';
 import { trackGiftCardOrdered, trackGiftCardStart } from '../lib/analytics';
 import { newEventId, recordSignals } from '../lib/attribution';
@@ -51,6 +53,8 @@ const DavanuKartesPage = () => {
   const [showSuccess, setShowSuccess] = useState(false);
   // Which card the buyer is looking at in the preview, if any.
   const [preview, setPreview] = useState<'ritual' | 'custom' | null>(null);
+  // December and January: the Christmas card is the one sent, shown at the top.
+  const [xmas] = useState(() => christmasSeason());
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -381,6 +385,27 @@ const DavanuKartesPage = () => {
             the hero shows through. */}
         <LeafBackdrop className={`!bg-transparent ${HERO_AFTER} ${CARDS_UP}`}>
         <section ref={sectionRef} className="pb-12 sm:pb-16 md:pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
+          {xmas && (
+            <XmasBanner
+              locale={locale}
+              ritualPrice={priceCatalog.giftCard.rituals.find((r) => r.value === 'diviem-ar')?.price ?? 360}
+              onRitual={() => {
+                setSelectedRitual('diviem-ar');
+                setActiveSection('ritual');
+                setShowSuccess(false);
+                trackGiftCardStart('ritual');
+              }}
+              onValue={() => {
+                setActiveSection('custom');
+                setShowSuccess(false);
+                trackGiftCardStart('custom');
+              }}
+              onPreview={() => {
+                preloadGiftCard('ritual');
+                setPreview('ritual');
+              }}
+            />
+          )}
           {/* Two-Column Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-2">
             {/* Left Block - Pirts Rituāls Gift Card */}

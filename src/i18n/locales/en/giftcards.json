@@ -43,6 +43,20 @@
     "ribbon": "Pirts priekiem",
     "light": "Light",
     "versions": "Once it is paid, you receive both versions – and give whichever you like.",
-    "versionsRitual": "Once it is paid, you receive all three versions – two cards with the amount and an A4 page without it – and give whichever you like."
+    "versionsRitual": "Once it is paid, you receive all three versions – two cards with the amount and an A4 page without it – and give whichever you like.",
+    "xmas": "Christmas"
+  },
+  "xmas": {
+    "badge": "Only until 31 January",
+    "title": "Christmas gift card",
+    "text": "Give an evening you'll share too. A sauna ritual for two with a herbal hot tub, or a card for any amount – now in a Christmas design.",
+    "points": [
+      "PDF by email right after card payment – even on 24 December",
+      "They choose the date: the card is valid for 12 months",
+      "For a ritual or any amount"
+    ],
+    "ritualCta": "Ritual for two – {{price}} €",
+    "valueCta": "Any amount",
+    "imageAlt": "Christmas gift card: deep green with frost at the corners and a gold Auseklis star"
   }
 }

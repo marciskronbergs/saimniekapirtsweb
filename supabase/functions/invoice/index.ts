@@ -70,7 +70,7 @@ import { renderGiftCardPdf } from './giftcard.ts';
 import { renderLightCardPdf } from './giftcardLight.ts';
 import { renderGiftCardA4Pdf } from './giftcardA4.ts';
 import { renderXmasCardPdf } from './giftcardXmas.ts';
-import { ritualName, type GiftCardKind } from './giftCardText.ts';
+import { christmasSeason, ritualName, type GiftCardKind } from './giftCardText.ts';
 import {
   stripeConfigured, createCheckoutSession, getCheckoutSession, expireCheckoutSession, type CheckoutSession,
 } from './stripe.ts';
@@ -1248,13 +1248,9 @@ const ritualOf = (order: { ritual_type?: string | null }) =>
   prices.giftCard.rituals.find((r) =>
     r.label.lv === order.ritual_type || r.label.en === order.ritual_type || r.label.ru === order.ritual_type)?.card ?? null;
 
-// The Christmas card (giftcardXmas.ts) takes the ribbon card's place for
-// orders placed in December and January, Riga time.
+// The Christmas card (giftcardXmas.ts) takes the ribbon card's place in its
+// season (christmasSeason).
 type CardKind = GiftCardKind | 'xmas';
-const christmasSeason = (iso: string | null | undefined) => {
-  const month = Number(new Date(iso ?? Date.now()).toLocaleDateString('en-CA', { timeZone: 'Europe/Riga' }).slice(5, 7));
-  return month === 12 || month === 1;
-};
 
 async function giftCard(orderId: string, only?: CardKind) {
   const { data: order, error } = await db.from('davanu_kartes_pasutijumi').select('*').eq('id', orderId).maybeSingle();

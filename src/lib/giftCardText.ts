@@ -408,3 +408,10 @@ export const xmasWords: Record<Locale, XmasWords> = {
     date: formatCardDate,
   },
 };
+
+// The Christmas card goes out in place of the ribbon card for orders placed in
+// December and January, Riga time; the gift card page shows it then too.
+export const christmasSeason = (iso?: string | null) => {
+  const month = Number(new Date(iso ?? Date.now()).toLocaleDateString('en-CA', { timeZone: 'Europe/Riga' }).slice(5, 7));
+  return month === 12 || month === 1;
+};

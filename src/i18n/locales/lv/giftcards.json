@@ -43,6 +43,20 @@
     "ribbon": "Pirts priekiem",
     "light": "Gaišā",
     "versions": "Pēc apmaksas saņemsiet abus variantus – un varēsiet uzdāvināt to, kurš Jums labāk patīk.",
-    "versionsRitual": "Pēc apmaksas saņemsiet visus trīs variantus – divas kartes ar summu un A4 formātu bez summas – un varēsiet uzdāvināt to, kurš Jums labāk patīk."
+    "versionsRitual": "Pēc apmaksas saņemsiet visus trīs variantus – divas kartes ar summu un A4 formātu bez summas – un varēsiet uzdāvināt to, kurš Jums labāk patīk.",
+    "xmas": "Ziemassvētku"
+  },
+  "xmas": {
+    "badge": "Tikai līdz 31. janvārim",
+    "title": "Ziemassvētku dāvanu karte",
+    "text": "Uzdāvini vakaru, kurā būsi arī tu. Pirts rituāls divatā ar zāļu kublu vai karte jebkurai summai – tagad Ziemassvētku dizainā.",
+    "points": [
+      "PDF e-pastā uzreiz pēc apmaksas ar karti – arī 24. decembrī",
+      "Datumu izvēlas saņēmējs: karte derīga 12 mēnešus",
+      "Rituālam vai jebkurai summai"
+    ],
+    "ritualCta": "Rituāls diviem – {{price}} €",
+    "valueCta": "Jebkurai summai",
+    "imageAlt": "Ziemassvētku dāvanu karte: tumši zaļa ar sarmu stūros un zelta Ausekli"
   }
 }

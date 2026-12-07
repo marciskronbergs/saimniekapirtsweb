@@ -3,10 +3,11 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import type { GiftCardRitual, Locale } from '../../lib/pricing';
-import { formatCardDate, giftCardWords } from '../../lib/giftCardText';
+import { christmasSeason, formatCardDate, giftCardWords } from '../../lib/giftCardText';
 import { fontFaces } from './giftCardAssets';
 import GiftCardA4Page, { A4_H, A4_W } from './GiftCardA4';
 import { LIGHT_H, LIGHT_W, LightCardSide, type Sample } from './LightCard';
+import { XMAS_H, XMAS_W, XmasCardSide } from './XmasCard';
 import { asLanguage } from '../../utils/locale';
 
 // A preview of the gift card a buyer will get, for the gift card page: the
@@ -155,8 +156,10 @@ interface GiftCardPreviewProps {
 const GiftCardPreview: React.FC<GiftCardPreviewProps> = ({ value = 0, ritual = null, onClose }) => {
   const { t, i18n } = useTranslation('giftcards');
   const locale: Locale = asLanguage(i18n.language);
-  // Which card is shown: the ribbon card, the light card, or a ritual's A4.
-  const [view, setView] = useState<'ribbon' | 'light' | 'a4'>('ribbon');
+  // Which card is shown: the ribbon card (in December and January, the
+  // Christmas card, which is sent in its place), the light card, or a ritual's A4.
+  const [season] = useState(() => christmasSeason());
+  const [view, setView] = useState<'ribbon' | 'xmas' | 'light' | 'a4'>(season ? 'xmas' : 'ribbon');
   // On a phone the card is small; enlarged, it scrolls sideways at a readable size.
   const [enlarged, setEnlarged] = useState(false);
   const [sample] = useState(sampleCard);
@@ -238,7 +241,7 @@ const GiftCardPreview: React.FC<GiftCardPreviewProps> = ({ value = 0, ritual = n
           </button>
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t('preview.title')}>
-          {tab('ribbon', t('preview.ribbon'))}
+          {season ? tab('xmas', t('preview.xmas')) : tab('ribbon', t('preview.ribbon'))}
           {tab('light', t('preview.light'))}
           {ritual && tab('a4', t('preview.a4'))}
         </div>
@@ -258,7 +261,11 @@ const GiftCardPreview: React.FC<GiftCardPreviewProps> = ({ value = 0, ritual = n
                 <GiftCardA4Page page={page} locale={locale} ritual={ritual} code={sample.code} pin={sample.pin} validUntil={sample.validUntil} />
               </Scaled>
             ))
-            : (['front', 'back'] as const).map((side) => view === 'light' ? (
+            : (['front', 'back'] as const).map((side) => view === 'xmas' ? (
+              <Scaled key={`xmas-${side}`} w={XMAS_W} h={XMAS_H} label={t(side === 'front' ? 'preview.front' : 'preview.back')} width={enlarged ? 900 : undefined}>
+                <XmasCardSide side={side} locale={locale} value={value} ritual={ritual} sample={sample} />
+              </Scaled>
+            ) : view === 'light' ? (
               <Scaled key={`light-${side}`} w={LIGHT_W} h={LIGHT_H} label={t(side === 'front' ? 'preview.front' : 'preview.back')} width={enlarged ? 760 : undefined}>
                 <LightCardSide side={side} locale={locale} value={value} ritual={ritual} sample={sample} />
               </Scaled>

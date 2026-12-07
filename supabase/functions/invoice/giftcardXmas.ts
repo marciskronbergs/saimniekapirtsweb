@@ -1,6 +1,6 @@
 // The Christmas gift card: 225 × 98 mm, two pages, in the language the order
-// was placed in. Sold from 10 December to 31 January in place of the ribbon
-// card (giftcard.ts); the light card still comes with it.
+// was placed in. Orders placed in December and January get it in place of the
+// ribbon card (giftcard.ts; christmasSeason); the light card still comes with it.
 //
 // Deep green with frost at the corners and a gold eight-pointed star, the
 // morning star of Latvian ornament, for the solstice: light in the dark. The
