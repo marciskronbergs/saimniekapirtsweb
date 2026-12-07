@@ -329,3 +329,82 @@ export const ritualName = (r: GiftCardRitual, locale: Locale) =>
 
 // "2027-09-30" → "30.09.2027"
 export const formatCardDate = (iso: string) => iso.split('-').reverse().join('.');
+
+// The Christmas card (giftcardXmas.ts): its own title, steps and small
+// print; the labels (number, code, valid until) are the other cards'.
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export interface XmasWords {
+  title: [string, string];
+  evening: string;
+  // The amount's label beside the numeral on a value card.
+  valueLabel: string;
+  usage: string;
+  ritual: (r: GiftCardRitual) => string;
+  facts: (r: GiftCardRitual) => string;
+  steps: string[];
+  ritualService: (r: GiftCardRitual, value: number) => string;
+  anyService: string;
+  bookOnline: string;
+  date: (iso: string) => string;
+}
+
+export const xmasWords: Record<Locale, XmasWords> = {
+  lv: {
+    title: ['Ziemassvētku', 'dāvanu karte'],
+    evening: 'Šis vakars ir jūsu.',
+    valueLabel: 'EUR vērtībā',
+    usage: 'Pirts rituālam, pirts nomai vai nakšņošanai',
+    ritual: (r) => `Pirts rituāls ${r.who.lv} ${r.tub ? 'ar zāļu kublu' : 'bez zāļu kubla'}`,
+    facts: (r) => `${r.people.lv} · līdz ${r.hours} stundām · sertificēta pirtnieka vadībā`,
+    steps: [
+      `Rezervējiet tiešsaistē: ${nb('saimniekapirts.lv/rezervet')}${NBSP}– ievadiet kartes numuru un kodu, un kartes vērtība tiks ieskaitīta automātiski.`,
+      `Vai arī zvaniet ${PHONE} vai rakstiet info@saimniekapirts.lv, nosaucot ${nb('kartes numuru')}.`,
+      `Ierodoties uzrādiet dāvanu karti${NBSP}– izdrukātu vai telefonā.`,
+    ],
+    ritualService: (r, value) =>
+      `Karte paredzēta ${nb('pirts rituālam')} ${nb(`${r.who.lv} ${r.tub ? 'ar zāļu kublu' : 'bez zāļu kubla'}`)}. Kartes vērtība${NBSP}– ${nb(`${value} EUR`)}. ${nb('Ja izvēlaties')} dārgāku pakalpojumu, starpību var ${nb('piemaksāt ierodoties')}.`,
+    anyService: `Kartes vērtību var izmantot jebkuram mūsu pakalpojumam${NBSP}– ${nb('pirts rituālam')}, ${nb('pirts nomai')} vai nakšņošanai. ${nb('Ja izvēlaties')} dārgāku pakalpojumu, starpību var ${nb('piemaksāt ierodoties')}.`,
+    bookOnline: 'REZERVĒT TIEŠSAISTĒ',
+    date: formatCardDate,
+  },
+  en: {
+    title: ['Christmas', 'gift card'],
+    evening: 'This evening is yours.',
+    valueLabel: 'EUR',
+    usage: 'For a sauna ritual, sauna rental or an overnight stay',
+    ritual: (r) => `Sauna ritual ${r.who.en} ${r.tub ? 'with a herbal hot tub' : 'without a hot tub'}`,
+    facts: (r) => `${r.people.en} · up to ${r.hours} hours · led by a certified sauna master`,
+    steps: [
+      `Book online at ${nb('saimniekapirts.lv/rezervet')}${NBSP}– enter the card number and code, and the card's value is applied automatically.`,
+      `Or call ${PHONE} or email info@saimniekapirts.lv, quoting the ${nb('card number')}.`,
+      `When you arrive, show the gift card${NBSP}– printed or on your phone.`,
+    ],
+    ritualService: (r, value) =>
+      `This card is for ${nb('a sauna ritual')} ${nb(`${r.who.en} ${r.tub ? 'with a herbal hot tub' : 'without a hot tub'}`)}. Card value: ${nb(`${value} EUR`)}. ${nb('If you')} choose a more expensive service, you can pay the difference ${nb('when you arrive')}.`,
+    anyService: `The card's value can be used for any of our services${NBSP}– ${nb('a sauna ritual')}, ${nb('sauna rental')} or ${nb('an overnight stay')}. ${nb('If you')} choose a more expensive service, you can pay the difference ${nb('when you arrive')}.`,
+    bookOnline: 'BOOK ONLINE',
+    date: (iso) => {
+      const [y, m, d] = iso.split('-').map(Number);
+      return `${d} ${MONTHS_EN[m - 1]} ${y}`;
+    },
+  },
+  ru: {
+    title: ['Рождественская', 'подарочная карта'],
+    evening: 'Этот вечер — ваш.',
+    valueLabel: 'EUR',
+    usage: 'Для банного ритуала, аренды бани или ночлега',
+    ritual: (r) => `Банный ритуал ${r.who.ru} ${r.tub ? 'с травяным чаном' : 'без травяного чана'}`,
+    facts: (r) => `${r.people.ru} · до ${r.hours} часов · с сертифицированным пармастером`,
+    steps: [
+      `Забронируйте онлайн на ${nb('saimniekapirts.lv/rezervet')}${NBSP}— введите номер и код карты, и её номинал будет учтён автоматически.`,
+      `Или позвоните по телефону ${PHONE} либо напишите ${nb('на info@saimniekapirts.lv,')} назвав ${nb('номер карты')}.`,
+      `По приезде покажите карту${NBSP}— распечатанную или в телефоне.`,
+    ],
+    ritualService: (r, value) =>
+      `Карта предназначена для ${nb('банного ритуала')} ${nb(`${r.who.ru} ${r.tub ? 'с травяным чаном' : 'без травяного чана'}`)}. Номинал карты${NBSP}— ${nb(`${value} EUR`)}. Если вы выберете услугу дороже, разницу можно ${nb('доплатить на месте')}.`,
+    anyService: `Номинал карты можно использовать для любой нашей услуги${NBSP}— ${nb('банного ритуала')}, ${nb('аренды бани')} или ночлега. Если вы выберете услугу дороже, разницу можно ${nb('доплатить на месте')}.`,
+    bookOnline: 'ЗАБРОНИРОВАТЬ ОНЛАЙН',
+    date: formatCardDate,
+  },
+};

@@ -40,6 +40,8 @@ const FILES = {
   lightFront: 'giftcard/value_front.jpg',
   lightBack: 'giftcard/light_back.jpg',
   logoOnLight: 'giftcard/logo_on_light.png',
+  xmasFront: 'giftcard/xmas_front.jpg',
+  xmasBack: 'giftcard/xmas_back.jpg',
   a4Tub: 'giftcard/a4_tub.jpg',
   a4Whisk: 'giftcard/a4_whisk.jpg',
   a4Scrub: 'giftcard/a4_scrub.jpg',

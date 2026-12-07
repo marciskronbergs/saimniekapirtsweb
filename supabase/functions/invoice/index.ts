@@ -69,6 +69,7 @@ import {
 import { renderGiftCardPdf } from './giftcard.ts';
 import { renderLightCardPdf } from './giftcardLight.ts';
 import { renderGiftCardA4Pdf } from './giftcardA4.ts';
+import { renderXmasCardPdf } from './giftcardXmas.ts';
 import { ritualName, type GiftCardKind } from './giftCardText.ts';
 import {
   stripeConfigured, createCheckoutSession, getCheckoutSession, expireCheckoutSession, type CheckoutSession,
@@ -1247,7 +1248,15 @@ const ritualOf = (order: { ritual_type?: string | null }) =>
   prices.giftCard.rituals.find((r) =>
     r.label.lv === order.ritual_type || r.label.en === order.ritual_type || r.label.ru === order.ritual_type)?.card ?? null;
 
-async function giftCard(orderId: string, only?: GiftCardKind) {
+// The Christmas card (giftcardXmas.ts) takes the ribbon card's place for
+// orders placed in December and January, Riga time.
+type CardKind = GiftCardKind | 'xmas';
+const christmasSeason = (iso: string | null | undefined) => {
+  const month = Number(new Date(iso ?? Date.now()).toLocaleDateString('en-CA', { timeZone: 'Europe/Riga' }).slice(5, 7));
+  return month === 12 || month === 1;
+};
+
+async function giftCard(orderId: string, only?: CardKind) {
   const { data: order, error } = await db.from('davanu_kartes_pasutijumi').select('*').eq('id', orderId).maybeSingle();
   if (error) throw error;
   if (!order) return null;
@@ -1260,21 +1269,24 @@ async function giftCard(orderId: string, only?: GiftCardKind) {
   if (!card?.code) throw new Error('The gift card waits for its advance invoice');
   const ritual = ritualOf(order);
   const locale = localeOf(order.locale);
-  // Every order gets the ribbon card and the light card, both with the amount;
-  // a ritual also the A4 card, the one without it.
-  const all: GiftCardKind[] = ritual ? ['ribbon', 'light', 'a4'] : ['ribbon', 'light'];
+  // Every order gets the ribbon card (in season, the Christmas card) and the
+  // light card, both with the amount; a ritual also the A4 card, the one without it.
+  const main: CardKind = christmasSeason(order.created_at) ? 'xmas' : 'ribbon';
+  const all: CardKind[] = ritual ? [main, 'light', 'a4'] : [main, 'light'];
   const kinds = only && all.includes(only) ? [only] : only ? [all[0]] : all;
   const name = { lv: 'Davanu-karte', en: 'Gift-card', ru: 'Podarochnaya-karta' }[locale];
-  const suffix: Record<GiftCardKind, string> = {
+  const suffix: Record<CardKind, string> = {
     ribbon: '',
+    xmas: '',
     light: { lv: '-gaisa', en: '-light', ru: '-svetlaya' }[locale],
     a4: '-A4',
   };
-  const files: { kind: GiftCardKind; filename: string; pdf: Uint8Array }[] = [];
+  const files: { kind: CardKind; filename: string; pdf: Uint8Array }[] = [];
   for (const kind of kinds) {
     const data = { code: card.code, pin: card.pin, validUntil: card.valid_until, locale, ritual, value: priced.total };
     const pdf = kind === 'a4' && ritual ? await renderGiftCardA4Pdf({ ...data, ritual })
       : kind === 'light' ? await renderLightCardPdf(data)
+      : kind === 'xmas' ? await renderXmasCardPdf(data)
       : await renderGiftCardPdf(data);
     files.push({ kind, filename: `${name}-${card.code}${suffix[kind]}.pdf`, pdf });
   }
@@ -1549,7 +1561,7 @@ async function paymentSwitch(body: { p?: string }) {
 // The cards as email attachments: the two small cards (the ribbon card and
 // the light one) as one PDF of four pages, and a ritual's A4 card on its own,
 // so an email carries at most three files with its invoice.
-async function cardAttachments(files: { kind: GiftCardKind; filename: string; pdf: Uint8Array }[]): Promise<Attachment[]> {
+async function cardAttachments(files: { kind: CardKind; filename: string; pdf: Uint8Array }[]): Promise<Attachment[]> {
   const small = files.filter((f) => f.kind !== 'a4');
   const rest = files.filter((f) => f.kind === 'a4');
   const out: Attachment[] = [];
@@ -1567,7 +1579,7 @@ async function cardAttachments(files: { kind: GiftCardKind; filename: string; pd
 }
 
 // One of the order's PDFs: the light card when `light` asks, a ritual's A4
-// card when `a4` does; otherwise the ribbon card.
+// card when `a4` does; otherwise the ribbon card (in season, the Christmas card).
 const variantOf = (body: { a4?: boolean; light?: boolean }): GiftCardKind | undefined =>
   body.a4 ? 'a4' : body.light ? 'light' : undefined;
 
