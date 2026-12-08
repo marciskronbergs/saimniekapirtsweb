@@ -88,7 +88,7 @@ const XmasBanner: React.FC<Props> = ({ locale, ritualPrice, cardPayments, onRitu
           </div>
           <ul className="order-2 lg:order-1 space-y-2.5">
             {shown.map((point, i) => (
-              <li key={point} className={`gap-3 text-sm sm:text-base ${i === 0 ? 'hidden lg:flex font-semibold text-white' : 'flex text-white/90'}`}>
+              <li key={point} className={`gap-3 text-sm sm:text-base text-balance ${i === 0 ? 'hidden lg:flex font-semibold text-white' : 'flex text-white/90'}`}>
                 <Check className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden />
                 <span>{point}</span>
               </li>
