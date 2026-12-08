@@ -39,15 +39,17 @@ const XmasBanner: React.FC<Props> = ({ locale, ritualPrice, cardPayments, onRitu
       <div aria-hidden className="pointer-events-none absolute -left-24 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(254,221,88,0.16),transparent_65%)]" />
       <div className="relative grid gap-5 p-5 sm:gap-6 sm:p-8 lg:grid-cols-[1.15fr_1fr] lg:gap-x-10 lg:gap-y-6 lg:p-10">
         <div className="lg:col-start-2 lg:row-start-1 lg:self-end text-white">
-          <span className="inline-block rounded-2xl sm:rounded-full bg-amber-400/15 px-3 py-1 text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/40 text-balance">
-            {t('xmas.badge')}
+          <span className="inline-block rounded-2xl sm:rounded-full bg-amber-400/15 px-3 py-1 text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/40">
+            {/* Two lines on a phone, the box as wide as the longer one. */}
+            <span className="block sm:inline">{t('xmas.badgeDesign')}</span>{' '}
+            <span className="block sm:inline">{t('xmas.badgeUntil')}</span>
           </span>
           <h2 id="xmas-card-heading" className="mt-3 sm:mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold text-[#FEDD58] text-balance">
             {t('xmas.title')}
           </h2>
           <p className="mt-2 text-base sm:text-lg text-white/85 text-balance">{t('xmas.text')}</p>
           {/* On a phone the delivery promise comes before the buttons. */}
-          <p className="mt-3 flex gap-3 text-sm font-semibold text-white lg:hidden">
+          <p className="mt-3 flex gap-3 text-sm font-semibold text-white text-pretty lg:hidden">
             <Check className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden />
             <span>{shown[0]}</span>
           </p>
