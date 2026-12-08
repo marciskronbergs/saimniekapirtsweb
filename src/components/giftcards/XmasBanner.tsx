@@ -11,7 +11,8 @@ import type { Locale } from '../../lib/pricing';
 interface Props {
   locale: Locale;
   ritualPrice: number;
-  // Card payment is on: the PDF goes out straight after paying.
+  // Card payment is on (or not yet known to be off): the PDF goes out
+  // straight after paying.
   cardPayments: boolean;
   onRitual: () => void;
   onValue: () => void;
@@ -23,8 +24,12 @@ const FOCUS = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-
 const XmasBanner: React.FC<Props> = ({ locale, ritualPrice, cardPayments, onRitual, onValue, onPreview }) => {
   const { t } = useTranslation('giftcards');
   const points = t('xmas.points', { returnObjects: true }) as string[];
-  // Without card payment the PDF waits for the transfer.
-  const shown = cardPayments ? points : [t('xmas.pointTransfer'), ...points.slice(1)];
+  // Without card payment the PDF waits for the transfer; after 24 December
+  // the promise drops the date.
+  const riga = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Riga' });
+  const late = riga.slice(5, 7) === '01' || (riga.slice(5, 7) === '12' && Number(riga.slice(8, 10)) > 24);
+  const first = !cardPayments ? t('xmas.pointTransfer') : late ? t('xmas.pointCardLate') : points[0];
+  const shown = [first, ...points.slice(1)];
   return (
     <section
       aria-labelledby="xmas-card-heading"
@@ -34,18 +39,24 @@ const XmasBanner: React.FC<Props> = ({ locale, ritualPrice, cardPayments, onRitu
       <div aria-hidden className="pointer-events-none absolute -left-24 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(254,221,88,0.16),transparent_65%)]" />
       <div className="relative grid gap-5 p-5 sm:gap-6 sm:p-8 lg:grid-cols-[1.15fr_1fr] lg:gap-x-10 lg:gap-y-6 lg:p-10">
         <div className="lg:col-start-2 lg:row-start-1 lg:self-end text-white">
-          <span className="inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs sm:text-sm font-semibold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/40">
+          <span className="inline-block rounded-2xl sm:rounded-full bg-amber-400/15 px-3 py-1 text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/40 text-balance">
             {t('xmas.badge')}
           </span>
           <h2 id="xmas-card-heading" className="mt-3 sm:mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold text-[#FEDD58] text-balance">
             {t('xmas.title')}
           </h2>
-          <p className="mt-2 text-base sm:text-lg text-white/85">{t('xmas.text')}</p>
+          <p className="mt-2 text-base sm:text-lg text-white/85 text-pretty">{t('xmas.text')}</p>
+          {/* On a phone the delivery promise comes before the buttons. */}
+          <p className="mt-3 flex gap-3 text-sm font-semibold text-white lg:hidden">
+            <Check className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden />
+            <span>{shown[0]}</span>
+          </p>
         </div>
         <button
           type="button"
           onClick={onPreview}
-          aria-label={t('preview.open')}
+          tabIndex={-1}
+          aria-hidden="true"
           className={`group block rounded-xl lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center ${FOCUS}`}
         >
           <img
@@ -61,21 +72,21 @@ const XmasBanner: React.FC<Props> = ({ locale, ritualPrice, cardPayments, onRitu
             <button
               type="button"
               onClick={onRitual}
-              className={`sm:flex-[3] rounded-xl bg-[#FEDD58] px-4 py-3.5 font-semibold text-[#0b1d0c] shadow-[0_14px_34px_-14px_rgba(254,221,88,0.7)] hover:bg-amber-300 min-h-[48px] ${FOCUS}`}
+              className={`sm:flex-[3] text-balance rounded-xl bg-[#FEDD58] px-4 py-3.5 font-semibold text-[#0b1d0c] shadow-[0_14px_34px_-14px_rgba(254,221,88,0.7)] hover:bg-amber-300 min-h-[48px] ${FOCUS}`}
             >
               {t('xmas.ritualCta', { price: ritualPrice })}
             </button>
             <button
               type="button"
               onClick={onValue}
-              className={`sm:flex-[2] rounded-xl bg-white/[0.06] px-4 py-3.5 font-semibold text-amber-50 ring-1 ring-amber-300/60 hover:bg-amber-500/15 min-h-[48px] ${FOCUS}`}
+              className={`sm:flex-[2] text-balance rounded-xl bg-white/[0.06] px-4 py-3.5 font-semibold text-amber-50 ring-1 ring-amber-300/60 hover:bg-amber-500/15 min-h-[48px] ${FOCUS}`}
             >
               {t('xmas.valueCta')}
             </button>
           </div>
           <ul className="order-2 lg:order-1 space-y-2.5">
             {shown.map((point, i) => (
-              <li key={point} className={`flex gap-3 text-sm sm:text-base ${i === 0 ? 'font-semibold text-white' : 'text-white/90'}`}>
+              <li key={point} className={`gap-3 text-sm sm:text-base ${i === 0 ? 'hidden lg:flex font-semibold text-white' : 'flex text-white/90'}`}>
                 <Check className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden />
                 <span>{point}</span>
               </li>

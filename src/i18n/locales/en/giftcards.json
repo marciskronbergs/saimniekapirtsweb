@@ -47,17 +47,18 @@
     "xmas": "Christmas"
   },
   "xmas": {
-    "badge": "Christmas design – only until 31 January",
+    "badge": "Christmas design – only until 31 January",
     "title": "Christmas gift card",
     "text": "Give an evening you'll share too.",
     "points": [
-      "PDF by email straight away when you pay by bank card – even on 24 December",
-      "The recipient picks the date: the card is valid for 12 months",
+      "PDF by email straight away when you pay by bank card – even on 24 December",
+      "The recipient picks the date: the card is valid for at least 12 months",
       "Ritual for two: up to 4 hours with a certified sauna master"
     ],
-    "ritualCta": "Give a ritual for two – {{price}} €",
+    "ritualCta": "Give a ritual for two – {{price}} €",
     "valueCta": "Choose an amount",
     "imageAlt": "Christmas gift card: deep green with frost at the corners and a gold Auseklis star",
-    "pointTransfer": "PDF by email as soon as the invoice is paid"
+    "pointTransfer": "PDF by email as soon as the invoice is paid",
+    "pointCardLate": "PDF by email straight away when you pay by bank card"
   }
 }

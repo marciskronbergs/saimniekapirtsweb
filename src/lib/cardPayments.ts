@@ -7,9 +7,9 @@ import { callInvoiceFunction } from './officeApi';
 
 let cardOn: Promise<boolean> | null = null;
 
-// Whether to offer card payment at all; asked once per visit.
-export function useCardPayments() {
-  const [enabled, setEnabled] = useState(false);
+// Whether card payment is on, asked once per visit; null until known.
+export function useCardPaymentStatus() {
+  const [enabled, setEnabled] = useState<boolean | null>(null);
   useEffect(() => {
     let live = true;
     cardOn ??= callInvoiceFunction<{ card: boolean }>({ payment_options: true })
@@ -21,6 +21,11 @@ export function useCardPayments() {
     };
   }, []);
   return enabled;
+}
+
+// Whether to offer card payment at all (not until it is known to be on).
+export function useCardPayments() {
+  return useCardPaymentStatus() ?? false;
 }
 
 export interface CheckoutResult {

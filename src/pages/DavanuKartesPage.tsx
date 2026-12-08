@@ -14,7 +14,7 @@ import PaymentChoice from '../components/popup/PaymentChoice';
 import CompanyChoice from '../components/popup/CompanyChoice';
 import { useContactCheck, ContactCheckNotice } from '../components/popup/ContactCheck';
 import { companyForBooking, type CompanyEntry } from '../components/popup/companyEntry';
-import { goToCardPayment, useCardPayments } from '../lib/cardPayments';
+import { goToCardPayment, useCardPaymentStatus } from '../lib/cardPayments';
 import GiftCardPreview from '../components/giftcards/GiftCardPreview';
 import XmasBanner from '../components/giftcards/XmasBanner';
 import { christmasSeason } from '../lib/giftCardText';
@@ -67,7 +67,8 @@ const DavanuKartesPage = () => {
   const locale = asLanguage(i18n.language);
   // Paid by card, the gift card comes straight back as a PDF; by transfer, it
   // is sent once the invoice is paid. Card is the default while it is offered.
-  const cardPayments = useCardPayments();
+  const cardStatus = useCardPaymentStatus();
+  const cardPayments = cardStatus ?? false;
   const [chosenPayment, setChosenPayment] = useState<'card' | 'transfer' | null>(null);
   // The company the invoice is made out to, if not the buyer.
   const [company, setCompany] = useState<CompanyEntry | null>(null);
@@ -389,7 +390,7 @@ const DavanuKartesPage = () => {
             <XmasBanner
               locale={locale}
               ritualPrice={priceCatalog.giftCard.rituals.find((r) => r.value === 'diviem-ar')?.price ?? 360}
-              cardPayments={cardPayments}
+              cardPayments={cardStatus !== false}
               onRitual={() => {
                 setSelectedRitual('diviem-ar');
                 setActiveSection('ritual');
