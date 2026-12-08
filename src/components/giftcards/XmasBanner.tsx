@@ -45,7 +45,7 @@ const XmasBanner: React.FC<Props> = ({ locale, ritualPrice, cardPayments, onRitu
           <h2 id="xmas-card-heading" className="mt-3 sm:mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold text-[#FEDD58] text-balance">
             {t('xmas.title')}
           </h2>
-          <p className="mt-2 text-base sm:text-lg text-white/85 text-pretty">{t('xmas.text')}</p>
+          <p className="mt-2 text-base sm:text-lg text-white/85 text-balance">{t('xmas.text')}</p>
           {/* On a phone the delivery promise comes before the buttons. */}
           <p className="mt-3 flex gap-3 text-sm font-semibold text-white lg:hidden">
             <Check className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden />
@@ -67,7 +67,7 @@ const XmasBanner: React.FC<Props> = ({ locale, ritualPrice, cardPayments, onRitu
             className="w-full h-auto rounded-xl shadow-2xl shadow-black/60 transition-transform duration-500 group-hover:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none"
           />
         </button>
-        <div className="flex flex-col gap-5 lg:col-start-2 lg:row-start-2 lg:self-start text-white">
+        <div className="flex flex-col gap-4 lg:gap-5 lg:col-start-2 lg:row-start-2 lg:self-start text-white">
           <div className="order-1 lg:order-2 flex flex-col sm:flex-row gap-3">
             <button
               type="button"
