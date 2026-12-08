@@ -389,6 +389,7 @@ const DavanuKartesPage = () => {
             <XmasBanner
               locale={locale}
               ritualPrice={priceCatalog.giftCard.rituals.find((r) => r.value === 'diviem-ar')?.price ?? 360}
+              cardPayments={cardPayments}
               onRitual={() => {
                 setSelectedRitual('diviem-ar');
                 setActiveSection('ritual');

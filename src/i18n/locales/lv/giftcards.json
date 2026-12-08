@@ -47,16 +47,17 @@
     "xmas": "Ziemassvētku"
   },
   "xmas": {
-    "badge": "Tikai līdz 31. janvārim",
+    "badge": "Ziemassvētku dizains – tikai līdz 31. janvārim",
     "title": "Ziemassvētku dāvanu karte",
-    "text": "Uzdāvini vakaru, kurā būsi arī tu. Pirts rituāls divatā ar zāļu kublu vai karte jebkurai summai – tagad Ziemassvētku dizainā.",
+    "text": "Uzdāvini vakaru, kurā būsi arī tu.",
     "points": [
-      "PDF e-pastā uzreiz pēc apmaksas ar karti – arī 24. decembrī",
+      "PDF e-pastā uzreiz, maksājot ar bankas karti – arī 24. decembrī",
       "Datumu izvēlas saņēmējs: karte derīga 12 mēnešus",
-      "Rituālam vai jebkurai summai"
+      "Rituāls diviem: līdz 4 stundām ar sertificētu pirtnieku"
     ],
-    "ritualCta": "Rituāls diviem – {{price}} €",
-    "valueCta": "Jebkurai summai",
-    "imageAlt": "Ziemassvētku dāvanu karte: tumši zaļa ar sarmu stūros un zelta Ausekli"
+    "ritualCta": "Dāvināt rituālu diviem – {{price}} €",
+    "valueCta": "Izvēlēties summu",
+    "imageAlt": "Ziemassvētku dāvanu karte: tumši zaļa ar sarmu stūros un zelta Ausekli",
+    "pointTransfer": "PDF e-pastā, tiklīdz rēķins apmaksāts"
   }
 }
