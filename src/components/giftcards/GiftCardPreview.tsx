@@ -234,14 +234,15 @@ const GiftCardPreview: React.FC<GiftCardPreviewProps> = ({ value = 0, ritual = n
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="gift-card-preview-title" className="text-xl sm:text-2xl font-bold">{t('preview.title')}</h2>
-            <p className="mt-1 text-sm sm:text-base text-gray-300">{t(ritual ? 'preview.versionsRitual' : 'preview.versions')}</p>
+            <p className="mt-1 text-sm sm:text-base text-gray-300">{t(`preview.versions${ritual ? 'Ritual' : ''}${season ? 'Xmas' : ''}`)}</p>
           </div>
           <button ref={closeRef} type="button" onClick={onClose} aria-label={t('preview.close')} className="rounded-lg p-2 hover:bg-white/10 shrink-0">
             <X className="w-6 h-6" />
           </button>
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t('preview.title')}>
-          {season ? tab('xmas', t('preview.xmas')) : tab('ribbon', t('preview.ribbon'))}
+          {season && tab('xmas', t('preview.xmas'))}
+          {tab('ribbon', t('preview.ribbon'))}
           {tab('light', t('preview.light'))}
           {ritual && tab('a4', t('preview.a4'))}
         </div>

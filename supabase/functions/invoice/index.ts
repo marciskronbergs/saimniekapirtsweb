@@ -952,7 +952,7 @@ async function sendFinalToGuest(invoice: Invoice) {
   const card = invoice.source_type === 'gift_card' ? await giftCard(invoice.source_id) : null;
   const message = finalInvoiceGuestEmail(
     invoice,
-    card ? { code: card.code, pin: card.pin, validUntil: card.valid_until, kind: card.kind } : undefined,
+    card ? { code: card.code, pin: card.pin, validUntil: card.valid_until, kind: card.kind, xmas: card.xmas } : undefined,
   );
   await sendToGuest(invoice.customer_email, message, [
     { filename: message.filename, content: toBase64(pdf) },
@@ -1248,8 +1248,8 @@ const ritualOf = (order: { ritual_type?: string | null }) =>
   prices.giftCard.rituals.find((r) =>
     r.label.lv === order.ritual_type || r.label.en === order.ritual_type || r.label.ru === order.ritual_type)?.card ?? null;
 
-// The Christmas card (giftcardXmas.ts) takes the ribbon card's place in its
-// season (christmasSeason).
+// Ordered in the Christmas season (christmasSeason), a card also comes as the
+// Christmas card (giftcardXmas.ts), next to the ribbon card and the light card.
 type CardKind = GiftCardKind | 'xmas';
 
 async function giftCard(orderId: string, only?: CardKind) {
@@ -1265,15 +1265,16 @@ async function giftCard(orderId: string, only?: CardKind) {
   if (!card?.code) throw new Error('The gift card waits for its advance invoice');
   const ritual = ritualOf(order);
   const locale = localeOf(order.locale);
-  // Every order gets the ribbon card (in season, the Christmas card) and the
-  // light card, both with the amount; a ritual also the A4 card, the one without it.
-  const main: CardKind = christmasSeason(order.created_at) ? 'xmas' : 'ribbon';
-  const all: CardKind[] = ritual ? [main, 'light', 'a4'] : [main, 'light'];
-  const kinds = only && all.includes(only) ? [only] : only ? [all[0]] : all;
+  // Every order gets the ribbon card and the light card, both with the amount,
+  // and in season the Christmas card first; a ritual also the A4 card, the one
+  // without the amount.
+  const xmas = christmasSeason(order.created_at);
+  const all: CardKind[] = [...(xmas ? ['xmas' as const] : []), 'ribbon', 'light', ...(ritual ? ['a4' as const] : [])];
+  const kinds = only && all.includes(only) ? [only] : only ? ['ribbon' as const] : all;
   const name = { lv: 'Davanu-karte', en: 'Gift-card', ru: 'Podarochnaya-karta' }[locale];
   const suffix: Record<CardKind, string> = {
     ribbon: '',
-    xmas: '',
+    xmas: { lv: '-Ziemassvetku', en: '-Christmas', ru: '-Rozhdestvenskaya' }[locale],
     light: { lv: '-gaisa', en: '-light', ru: '-svetlaya' }[locale],
     a4: '-A4',
   };
@@ -1291,6 +1292,7 @@ async function giftCard(orderId: string, only?: CardKind) {
     pin: card.pin as string,
     valid_until: card.valid_until as string,
     kind: ritual ? 'ritual' as const : 'value' as const,
+    xmas,
     files,
   };
 }
@@ -1510,10 +1512,12 @@ async function paymentStatus(body: { p?: string }) {
   if (now.status === 'paid' && payment.status !== 'paid') await inBackground(afterPayment(now));
   const source = await loadSource(now.source_type, now.source_id);
   if (!source) return json({ error: 'not_found' }, 404);
-  let gift: { code: string; pin: string; valid_until: string; kind: 'ritual' | 'value' } | null = null;
+  let gift: { code: string; pin: string; valid_until: string; kind: 'ritual' | 'value'; xmas: boolean } | null = null;
   if (now.status === 'paid' && now.source_type === 'gift_card') {
     const { data } = await db.rpc('gift_card_for', { p_order: now.source_id });
-    if (data?.code) gift = { code: data.code, pin: data.pin, valid_until: data.valid_until, kind: ritualOf(source.row) ? 'ritual' : 'value' };
+    if (data?.code) {
+      gift = { code: data.code, pin: data.pin, valid_until: data.valid_until, kind: ritualOf(source.row) ? 'ritual' : 'value', xmas: christmasSeason(source.row.created_at) };
+    }
   }
   return json({
     status: now.status,
@@ -1554,9 +1558,10 @@ async function paymentSwitch(body: { p?: string }) {
   return json({ status: 'switched' });
 }
 
-// The cards as email attachments: the two small cards (the ribbon card and
-// the light one) as one PDF of four pages, and a ritual's A4 card on its own,
-// so an email carries at most three files with its invoice.
+// The cards as email attachments: the small cards (the ribbon card and the
+// light one, in season with the Christmas card first) as one PDF named after
+// the ribbon card, and a ritual's A4 card on its own, so an email carries at
+// most three files with its invoice.
 async function cardAttachments(files: { kind: CardKind; filename: string; pdf: Uint8Array }[]): Promise<Attachment[]> {
   const small = files.filter((f) => f.kind !== 'a4');
   const rest = files.filter((f) => f.kind === 'a4');
@@ -1567,7 +1572,7 @@ async function cardAttachments(files: { kind: CardKind; filename: string; pdf: U
       const other = await PDFDocument.load(f.pdf);
       for (const page of await doc.copyPages(other, other.getPageIndices())) doc.addPage(page);
     }
-    out.push({ filename: small[0].filename, content: toBase64(await doc.save()) });
+    out.push({ filename: (small.find((f) => f.kind === 'ribbon') ?? small[0]).filename, content: toBase64(await doc.save()) });
   } else {
     out.push(...small.map((f) => ({ filename: f.filename, content: toBase64(f.pdf) })));
   }
@@ -1575,11 +1580,12 @@ async function cardAttachments(files: { kind: CardKind; filename: string; pdf: U
 }
 
 // One of the order's PDFs: the light card when `light` asks, a ritual's A4
-// card when `a4` does; otherwise the ribbon card (in season, the Christmas card).
-const variantOf = (body: { a4?: boolean; light?: boolean }): GiftCardKind | undefined =>
-  body.a4 ? 'a4' : body.light ? 'light' : undefined;
+// card when `a4` does, the Christmas card when `xmas` does (if the order has
+// one); otherwise the ribbon card.
+const variantOf = (body: { a4?: boolean; light?: boolean; xmas?: boolean }): CardKind | undefined =>
+  body.a4 ? 'a4' : body.light ? 'light' : body.xmas ? 'xmas' : undefined;
 
-async function giftCardDownload(body: { p?: string; a4?: boolean; light?: boolean }) {
+async function giftCardDownload(body: { p?: string; a4?: boolean; light?: boolean; xmas?: boolean }) {
   const payment = await paymentOf(body.p);
   if (!payment || payment.source_type !== 'gift_card') return json({ error: 'not_found' }, 404);
   if (payment.status !== 'paid') return json({ error: 'not_paid' }, 409);

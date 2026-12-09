@@ -28,7 +28,7 @@ interface PaymentView {
   total: number;
   // A ritual card comes as a card and as an A4 page. The code goes with the
   // number when the card is used to book online.
-  gift_card: { code: string; pin?: string; valid_until: string; kind?: 'ritual' | 'value' } | null;
+  gift_card: { code: string; pin?: string; valid_until: string; kind?: 'ritual' | 'value'; xmas?: boolean } | null;
 }
 
 const texts = {
@@ -44,11 +44,14 @@ const texts = {
     giftNumber: 'Dāvanu kartes Nr.',
     validUntil: 'derīga līdz',
     code: 'kods',
+    downloadXmas: 'Ziemassvētku karte (PDF)',
     downloadRibbon: 'Pirts priekiem (PDF)',
     downloadLight: 'Gaišā karte (PDF)',
     downloadA4: 'A4 (PDF)',
     versions: 'Dāvanu karte ir divos variantos. Dāviniet to, kurš Jums labāk patīk.',
     versionsRitual: 'Dāvanu karte ir trīs variantos – divas kartes un A4 formātā. Dāviniet to, kurš Jums labāk patīk.',
+    versionsXmas: 'Dāvanu karte ir trīs variantos, viens no tiem Ziemassvētku noformējumā. Dāviniet to, kurš Jums labāk patīk.',
+    versionsRitualXmas: 'Dāvanu karte ir četros variantos – trīs kartes (viena no tām Ziemassvētku noformējumā) un A4 formātā. Dāviniet to, kurš Jums labāk patīk.',
     preparing: 'Dāvanu karti vēl gatavojam – tā parādīsies šeit pēc brīža un pienāks arī uz e-pastu.',
     downloading: 'Sagatavojam…',
     total: 'Kopā',
@@ -76,11 +79,14 @@ const texts = {
     giftNumber: 'Gift card no.',
     validUntil: 'valid until',
     code: 'code',
+    downloadXmas: 'Christmas card (PDF)',
     downloadRibbon: 'Pirts priekiem (PDF)',
     downloadLight: 'Light card (PDF)',
     downloadA4: 'A4 (PDF)',
     versions: 'The gift card comes in two versions. Give whichever you like.',
     versionsRitual: 'The gift card comes in three versions – two cards and an A4 page. Give whichever you like.',
+    versionsXmas: 'The gift card comes in three versions, one of them with a Christmas design. Give whichever you like.',
+    versionsRitualXmas: 'The gift card comes in four versions – three cards (one with a Christmas design) and an A4 page. Give whichever you like.',
     preparing: 'We are still preparing the gift card – it will appear here in a moment and reach you by email too.',
     downloading: 'Preparing…',
     total: 'Total',
@@ -108,11 +114,14 @@ const texts = {
     giftNumber: 'Подарочная карта №',
     validUntil: 'действительна до',
     code: 'код',
+    downloadXmas: 'Рождественская карта (PDF)',
     downloadRibbon: 'Pirts priekiem (PDF)',
     downloadLight: 'Светлая карта (PDF)',
     downloadA4: 'A4 (PDF)',
     versions: 'Подарочная карта – в двух вариантах. Подарите тот, который вам больше нравится.',
     versionsRitual: 'Подарочная карта – в трёх вариантах: две карты и формат A4. Подарите тот, который вам больше нравится.',
+    versionsXmas: 'Подарочная карта – в трёх вариантах, один из них – в рождественском оформлении. Подарите тот, который вам больше нравится.',
+    versionsRitualXmas: 'Подарочная карта – в четырёх вариантах: три карты (одна в рождественском оформлении) и формат A4. Подарите тот, который вам больше нравится.',
     preparing: 'Мы ещё готовим подарочную карту – через минуту она появится здесь и придёт на e-mail.',
     downloading: 'Готовим…',
     total: 'Итого',
@@ -145,7 +154,7 @@ const ApmaksaPage = () => {
   const { i18n } = useTranslation();
   const [view, setView] = useState<PaymentView | null>(null);
   const [missing, setMissing] = useState(false);
-  const [busy, setBusy] = useState<'retry' | 'transfer' | 'ribbon' | 'light' | 'a4' | null>(null);
+  const [busy, setBusy] = useState<'retry' | 'transfer' | 'xmas' | 'ribbon' | 'light' | 'a4' | null>(null);
   const [failed, setFailed] = useState(false);
   const polls = useRef(0);
 
@@ -202,12 +211,12 @@ const ApmaksaPage = () => {
     setBusy(null);
   };
 
-  // Each version downloads on its own: the ribbon card, the light card, and a
-  // ritual's A4 card.
-  const download = async (kind: 'ribbon' | 'light' | 'a4') => {
+  // Each version downloads on its own: in season the Christmas card, the
+  // ribbon card, the light card, and a ritual's A4 card.
+  const download = async (kind: 'xmas' | 'ribbon' | 'light' | 'a4') => {
     setBusy(kind);
     setFailed(false);
-    const variant = kind === 'a4' ? { a4: true } : kind === 'light' ? { light: true } : {};
+    const variant = kind === 'a4' ? { a4: true } : kind === 'light' ? { light: true } : kind === 'xmas' ? { xmas: true } : {};
     try {
       const r = await callInvoiceFunction<{ filename: string; pdf_base64: string }>({ gift_card_pdf: { p: payment, ...variant } });
       const bytes = Uint8Array.from(atob(r.pdf_base64), (c) => c.charCodeAt(0));
@@ -270,11 +279,19 @@ const ApmaksaPage = () => {
                         {view.gift_card.pin && <>{tx.code} <strong className="text-amber-200">{view.gift_card.pin}</strong> · </>}
                         {tx.validUntil} {formatDate(view.gift_card.valid_until)}
                       </p>
-                      <p className="text-sm text-gray-300">{view.gift_card.kind === 'ritual' ? tx.versionsRitual : tx.versions}</p>
+                      <p className="text-sm text-gray-300">
+                        {view.gift_card.kind === 'ritual'
+                          ? view.gift_card.xmas ? tx.versionsRitualXmas : tx.versionsRitual
+                          : view.gift_card.xmas ? tx.versionsXmas : tx.versions}
+                      </p>
                       <div className="flex flex-wrap gap-3">
-                        {(view.gift_card.kind === 'ritual' ? ['ribbon', 'light', 'a4'] as const : ['ribbon', 'light'] as const).map((kind) => {
+                        {([
+                          ...(view.gift_card.xmas ? ['xmas'] as const : []),
+                          'ribbon', 'light',
+                          ...(view.gift_card.kind === 'ritual' ? ['a4'] as const : []),
+                        ] as const).map((kind) => {
                           const mine = busy === kind;
-                          const label = kind === 'a4' ? tx.downloadA4 : kind === 'light' ? tx.downloadLight : tx.downloadRibbon;
+                          const label = kind === 'a4' ? tx.downloadA4 : kind === 'light' ? tx.downloadLight : kind === 'xmas' ? tx.downloadXmas : tx.downloadRibbon;
                           return (
                             <button
                               key={kind}

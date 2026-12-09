@@ -2,6 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type Rea
 import { CalendarDays, Download, ExternalLink, LogOut, Mail, Phone, RefreshCw, Search, Send, Star, X } from 'lucide-react';
 import { PopupContext } from '../App';
 import { OfficeError, callInvoiceFunction, eur, useOfficePage } from '../lib/officeApi';
+import { christmasSeason } from '../lib/giftCardText';
 import MastersSection, { type Master, type MasterDraft } from './birojs/MastersSection';
 import { DiscountDialog, InvoiceActions, PayLinkDialog, type DiscountTarget, type PayLink } from './birojs/InvoiceActions';
 import { SlotEditor, type Slot } from './birojs/SlotEditor';
@@ -71,7 +72,8 @@ interface GiftCard extends InvoiceInfo {
   // The gift card's number and the code it is booked online with, once it
   // exists; locked after too many wrong codes.
   gift_card: { code: string; pin: string; valid_until: string; locked: boolean } | null;
-  // Every card comes as the ribbon card and the light card; a ritual also on A4.
+  // Every card comes as the ribbon card and the light card; a ritual also on
+  // A4, and one ordered in the Christmas season also as the Christmas card.
   kind?: 'ritual' | 'value';
   cancelled: boolean;
   // The booking the card was used for.
@@ -263,13 +265,14 @@ const BirojsPage = () => {
     setError(null);
   };
 
-  // One version of the card: the ribbon card, the light card, or a ritual's A4.
-  const downloadGiftCard = async (g: GiftCard, kind: 'ribbon' | 'light' | 'a4') => {
+  // One version of the card: the Christmas card, the ribbon card, the light
+  // card, or a ritual's A4.
+  const downloadGiftCard = async (g: GiftCard, kind: 'xmas' | 'ribbon' | 'light' | 'a4') => {
     setBusyId(`${g.id}:${kind}`);
     setError(null);
     try {
       const r = await callInvoiceFunction<{ code: string; filename: string; pdf_base64: string }>({
-        office: { pin, action: 'gift_card_pdf', order: g.id, a4: kind === 'a4', light: kind === 'light' },
+        office: { pin, action: 'gift_card_pdf', order: g.id, a4: kind === 'a4', light: kind === 'light', xmas: kind === 'xmas' },
       });
       const bytes = Uint8Array.from(atob(r.pdf_base64), (c) => c.charCodeAt(0));
       const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
@@ -1141,7 +1144,11 @@ const BirojsPage = () => {
                         {busyId === `${g.id}:final` ? 'Sūta…' : 'Apmaksāta – nosūtīt dāvanu karti'}
                       </button>
                     )}
-                    {(g.kind === 'ritual' ? ['ribbon', 'light', 'a4'] as const : ['ribbon', 'light'] as const).map((kind) => (
+                    {([
+                      ...(christmasSeason(g.created_at) ? ['xmas'] as const : []),
+                      'ribbon', 'light',
+                      ...(g.kind === 'ritual' ? ['a4'] as const : []),
+                    ] as const).map((kind) => (
                       <button
                         key={kind}
                         onClick={() => downloadGiftCard(g, kind)}
@@ -1149,7 +1156,7 @@ const BirojsPage = () => {
                         className="inline-flex items-center gap-1 rounded-lg bg-gray-800 hover:bg-gray-700 disabled:opacity-50 px-3 py-1.5"
                       >
                         <Download className="w-4 h-4" />
-                        {busyId === `${g.id}:${kind}` ? 'Sagatavo…' : kind === 'a4' ? 'A4 (PDF)' : kind === 'light' ? 'Gaišā (PDF)' : 'Pirts priekiem (PDF)'}
+                        {busyId === `${g.id}:${kind}` ? 'Sagatavo…' : kind === 'a4' ? 'A4 (PDF)' : kind === 'light' ? 'Gaišā (PDF)' : kind === 'xmas' ? 'Ziemassvētku (PDF)' : 'Pirts priekiem (PDF)'}
                       </button>
                     ))}
                     {!g.used_for && (
