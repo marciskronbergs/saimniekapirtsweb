@@ -32,7 +32,7 @@ const InlineBooking: React.FC<Props> = ({ formType, chosen, preset, onClose }) =
   const { t, i18n } = useTranslation('common');
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
-  const availability = useSlotAvailability(selectedDate);
+  const availability = useSlotAvailability(selectedDate, formType);
 
   const monthNames = t('calendar.months', { returnObjects: true }) as string[];
   const formatDate = (date: Date) => {

@@ -24,7 +24,7 @@ const PopupWrapper: React.FC<PopupWrapperProps> = ({ isOpen, onClose, formType, 
   const { t, i18n } = useTranslation('common');
   const [selectedDate, setSelectedDate] = React.useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = React.useState<string | null>(null);
-  const availability = useSlotAvailability(selectedDate);
+  const availability = useSlotAvailability(selectedDate, formType);
   const formRef = useRef<HTMLDivElement>(null);
 
   const monthNames = t('calendar.months', { returnObjects: true }) as string[];

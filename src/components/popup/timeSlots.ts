@@ -21,6 +21,12 @@ export const overnightSaunas = ['Baltā pirts'];
 export const canStayOvernight = (sauna: string, time: string | null | undefined) =>
   overnightSaunas.includes(sauna) && overnightTimes.includes(time ?? '');
 
+// Evenings the office takes no rituals on, though the sauna can still be
+// rented: Christmas Eve 2026, when no sauna master is free.
+const noRitualEvenings = ['2026-12-24'];
+const ritualsClosed = (isoDate: string, time: string) =>
+  slotGroup(time) === 'evening' && noRitualEvenings.includes(isoDate);
+
 export type SlotBadge = 'green' | 'yellow' | 'red';
 
 export interface SlotAvailability {
@@ -35,7 +41,7 @@ type Counts = { [time: string]: number };
  * still be taken. It lives outside CalendarCode because the phone layout shows
  * the same slots in the popup header, and both places must agree.
  */
-export const useSlotAvailability = (selectedDate: Date | null): SlotAvailability => {
+export const useSlotAvailability = (selectedDate: Date | null, formType: 'ritual' | 'noma' = 'ritual'): SlotAvailability => {
   const [availability, setAvailability] = useState<Counts>({});
 
   useEffect(() => {
@@ -86,11 +92,15 @@ export const useSlotAvailability = (selectedDate: Date | null): SlotAvailability
     return slotDateTime.getTime() - Date.now() < 24 * 60 * 60 * 1000;
   };
 
+  // A ritual on an evening closed to rituals.
+  const isClosed = (time: string): boolean =>
+    !!selectedDate && formType === 'ritual' && ritualsClosed(selectedDate.toLocaleDateString('en-CA'), time);
+
   const isTimeAvailable = (time: string): boolean =>
-    !!selectedDate && !isTooSoon(time) && bookedCount(time) < maxPerSlot;
+    !!selectedDate && !isTooSoon(time) && !isClosed(time) && bookedCount(time) < maxPerSlot;
 
   const getBadgeColor = (time: string): SlotBadge => {
-    if (!selectedDate || isTooSoon(time)) return 'red';
+    if (!selectedDate || isTooSoon(time) || isClosed(time)) return 'red';
     const count = bookedCount(time);
     if (count >= maxPerSlot) return 'red';
     if (count === 1) return 'yellow';
