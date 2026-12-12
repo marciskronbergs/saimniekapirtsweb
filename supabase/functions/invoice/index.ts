@@ -537,15 +537,19 @@ async function deliverAdvance(invoice: Invoice) {
   // For a gift card, the cards themselves come along, so the office can
   // forward one email with the invoice and the cards to the buyer.
   let cards: Attachment[] = [];
+  let note = '';
   if (invoice.source_type === 'gift_card') {
     try {
       const card = await giftCard(invoice.source_id);
-      cards = card ? await cardAttachments(card.files) : [];
+      if (card) {
+        cards = await cardAttachments(card.files);
+        note = cardNote(card.files);
+      }
     } catch (e) {
       console.error(e);
     }
   }
-  const message = invoiceEmail(invoice, cards.length);
+  const message = invoiceEmail(invoice, note);
   await sendToOffice(message, [{ filename: message.filename, content: toBase64(pdf) }, ...cards]);
   await db.from('invoices').update({ emailed_at: new Date().toISOString() }).eq('id', invoice.id);
   return { status: 'sent', number: invoice.number };
@@ -1558,26 +1562,40 @@ async function paymentSwitch(body: { p?: string }) {
   return json({ status: 'switched' });
 }
 
-// The cards as email attachments: the small cards (the ribbon card and the
-// light one, in season with the Christmas card first) as one PDF named after
-// the ribbon card, and a ritual's A4 card on its own, so an email carries at
-// most three files with its invoice.
-async function cardAttachments(files: { kind: CardKind; filename: string; pdf: Uint8Array }[]): Promise<Attachment[]> {
-  const small = files.filter((f) => f.kind !== 'a4');
-  const rest = files.filter((f) => f.kind === 'a4');
+// The cards as email attachments, so an email carries at most three files
+// with its invoice: the ribbon card and the light one as one PDF named after
+// the ribbon card, and a ritual's A4 card on its own. In season the Christmas
+// card comes as a file of its own, and a ritual's A4 card then joins the PDF
+// of the other two.
+type CardFile = { kind: CardKind; filename: string; pdf: Uint8Array };
+async function cardAttachments(files: CardFile[]): Promise<Attachment[]> {
+  const xmas = files.filter((f) => f.kind === 'xmas');
+  const a4 = files.filter((f) => f.kind === 'a4');
+  const pair = files.filter((f) => f.kind === 'ribbon' || f.kind === 'light');
+  const together = xmas.length ? [...pair, ...a4] : pair;
+  const apart = xmas.length ? xmas : a4;
   const out: Attachment[] = [];
-  if (small.length > 1) {
-    const doc = await PDFDocument.load(small[0].pdf);
-    for (const f of small.slice(1)) {
+  if (together.length > 1) {
+    const doc = await PDFDocument.load(together[0].pdf);
+    for (const f of together.slice(1)) {
       const other = await PDFDocument.load(f.pdf);
       for (const page of await doc.copyPages(other, other.getPageIndices())) doc.addPage(page);
     }
-    out.push({ filename: (small.find((f) => f.kind === 'ribbon') ?? small[0]).filename, content: toBase64(await doc.save()) });
+    out.push({ filename: (together.find((f) => f.kind === 'ribbon') ?? together[0]).filename, content: toBase64(await doc.save()) });
   } else {
-    out.push(...small.map((f) => ({ filename: f.filename, content: toBase64(f.pdf) })));
+    out.push(...together.map((f) => ({ filename: f.filename, content: toBase64(f.pdf) })));
   }
-  return [...out, ...rest.map((f) => ({ filename: f.filename, content: toBase64(f.pdf) }))];
+  return [...out, ...apart.map((f) => ({ filename: f.filename, content: toBase64(f.pdf) }))];
 }
+
+// What the office's copy says travels with it, as cardAttachments packs it.
+const cardNote = (files: CardFile[]) => {
+  const xmas = files.some((f) => f.kind === 'xmas');
+  const a4 = files.some((f) => f.kind === 'a4');
+  return xmas
+    ? a4 ? 'abas kartes un A4 vienā PDF, Ziemassvētku karte atsevišķi' : 'abas kartes vienā PDF, Ziemassvētku karte atsevišķi'
+    : a4 ? 'abi karšu varianti vienā PDF, un A4 atsevišķi' : 'abi varianti vienā PDF';
+};
 
 // One of the order's PDFs: the light card when `light` asks, a ritual's A4
 // card when `a4` does, the Christmas card when `xmas` does (if the order has

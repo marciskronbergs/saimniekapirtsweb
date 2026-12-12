@@ -572,8 +572,8 @@ export function finalInvoiceGuestEmail(invoice: InvoiceRow, giftCard?: GiftCardN
 export const manageLink = (invoice: { id: string; manage_token: string }) =>
   `${MANAGE_URL}?id=${invoice.id}&t=${invoice.manage_token}`;
 
-// `cards`: how many gift card PDFs travel with it, to forward to the buyer.
-export function invoiceEmail(invoice: InvoiceRow & { manage_token?: string }, cards = 0) {
+// `cards`: which gift card PDFs travel with it, to forward to the buyer (empty: none).
+export function invoiceEmail(invoice: InvoiceRow & { manage_token?: string }, cards = '') {
   const subject =
     `Avansa rēķins ${invoice.number} · ${invoice.customer_name} · ${visitLv(invoice.details)} · ${eur(invoice.total)}` +
     (invoice.details?.payment === 'card' ? ' · apmaksāts ar karti' : '');
@@ -619,7 +619,7 @@ ${company ? `<p style="margin:0 0 4px">Rēķins uzņēmumam: ${escapeHtml(compan
 <p style="margin:14px 0 0;color:#555">${next}</p>
 ${invoice.details?.replaces ? `<p style="margin:10px 0 0;color:#555">Aizstāj anulēto rēķinu ${escapeHtml(invoice.details.replaces)}.</p>` : ''}
 ${giftCardOfficeNote(invoice) ? `<p style="margin:10px 0 0;padding:10px 12px;background:${invoice.details?.gift_card_problem ? '#fdecea;border:1px solid #e0a39c' : '#eef6ee;border:1px solid #9cc79c'};border-radius:6px">${escapeHtml(giftCardOfficeNote(invoice))}</p>` : ''}
-${cards ? `<p style="margin:10px 0 0;padding:10px 12px;background:#fff8e6;border:1px solid #e8c77a;border-radius:6px">Pielikumā arī dāvanu karte (${cards > 1 ? 'visas kartes vienā PDF, un A4 atsevišķi' : 'visas kartes vienā PDF'}). Šo e-pastu var pārsūtīt klientam – rēķins un dāvanu karte nonāks pie viņa vienā vēstulē.</p>` : ''}
+${cards ? `<p style="margin:10px 0 0;padding:10px 12px;background:#fff8e6;border:1px solid #e8c77a;border-radius:6px">Pielikumā arī dāvanu karte (${escapeHtml(cards)}). Šo e-pastu var pārsūtīt klientam – rēķins un dāvanu karte nonāks pie viņa vienā vēstulē.</p>` : ''}
 ${link ? `<p style="margin:26px 0 0;padding-top:12px;border-top:1px solid #ddd;color:#555;font-size:13px">Pārvaldība (vajadzīgs PIN): <a href="${link}">anulēt avansa rēķinu vai izrakstīt gala rēķinu</a>. Ja rezervācija tiek atcelta, anulē avansa rēķinu – tad gala rēķins netiks izrakstīts.</p>` : ''}
 </body></html>`;
 
