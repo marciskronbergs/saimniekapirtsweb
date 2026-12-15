@@ -123,6 +123,7 @@ if (bundle) {
 // said, so the copies may not drift from the originals.
 for (const [original, copy] of [
   ['src/data/priceCatalog.json', 'supabase/functions/invoice/priceCatalog.json'],
+  ['src/data/priceCatalog.json', 'supabase/functions/birojs/priceCatalog.json'],
   ['src/lib/pricing.ts', 'supabase/functions/invoice/pricing.ts'],
   ['src/lib/giftCardText.ts', 'supabase/functions/invoice/giftCardText.ts'],
 ]) {

@@ -16,3 +16,8 @@ verify_jwt = false
 # Checks the Meta Conversions API token; keyed with the conversions feed key.
 [functions.conversions-check]
 verify_jwt = false
+
+# The office for the owner's assistants (Muse, Dots): an MCP server whose
+# secret key is in the path; it checks the key itself, so no JWT.
+[functions.birojs]
+verify_jwt = false

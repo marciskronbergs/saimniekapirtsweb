@@ -738,6 +738,8 @@ function guestInput(source: Source): ConfirmationInput {
     transport: transportName(r.transport, source.locale),
     cash: r.payment_method === 'cash',
     card: !!source.cardPaid,
+    // A gift card that covers the whole visit leaves nothing to pay.
+    giftCard: source.giftCard && source.priced.total <= 0 ? source.giftCard.code : undefined,
     priced: source.priced,
     individual: ritual?.people === 1,
     seller: typedSeller,

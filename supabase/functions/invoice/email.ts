@@ -177,6 +177,8 @@ export interface ConfirmationInput {
   cash?: boolean;
   // Paid by card through Stripe before the confirmation went out.
   card?: boolean;
+  // The gift card's number when it covers the whole visit: nothing to pay.
+  giftCard?: string;
   priced: PricedOrder;
   individual?: boolean;
   seller: InvoiceRow['seller'];
@@ -255,7 +257,11 @@ export function confirmationEmail(c: ConfirmationInput) {
     findUs(t),
     whatToBring(t, ritual),
     h2(t('Apmaksa', 'Payment', 'Оплата')),
-    p(c.card
+    p(c.giftCard
+      ? t(`Apmaksāts ar dāvanu karti Nr. ${escapeHtml(c.giftCard)} – uz vietas nekas nav jāmaksā. Ierodoties paņemiet līdzi dāvanu karti – izdrukātu vai telefonā.`,
+        `Paid with gift card no. ${escapeHtml(c.giftCard)} – there is nothing to pay on site. Please bring the gift card with you, printed or on your phone.`,
+        `Оплачено подарочной картой № ${escapeHtml(c.giftCard)} – на месте ничего платить не нужно. Пожалуйста, возьмите карту с собой – распечатанной или в телефоне.`)
+      : c.card
       ? t('Apmaksa ar karti ir saņemta – paldies! Rēķinu nosūtām atsevišķā e-pastā.', 'Your card payment has been received – thank you! The invoice follows in a separate email.',
         'Оплата картой получена – спасибо! Счёт придёт отдельным письмом.')
       : c.cash
@@ -313,7 +319,11 @@ export function reminderEmail(c: ConfirmationInput) {
     findUs(t),
     whatToBring(t, ritual),
     h2(t('Apmaksa', 'Payment', 'Оплата')),
-    p(c.card
+    p(c.giftCard
+      ? t(`Apmaksāts ar dāvanu karti Nr. ${escapeHtml(c.giftCard)} – uz vietas nekas nav jāmaksā. Ierodoties paņemiet līdzi dāvanu karti – izdrukātu vai telefonā.`,
+        `Paid with gift card no. ${escapeHtml(c.giftCard)} – there is nothing to pay on site. Please bring the gift card with you, printed or on your phone.`,
+        `Оплачено подарочной картой № ${escapeHtml(c.giftCard)} – на месте ничего платить не нужно. Пожалуйста, возьмите карту с собой – распечатанной или в телефоне.`)
+      : c.card
       ? t('Apmaksa jau ir saņemta – paldies!', 'Your payment has already been received – thank you!', 'Оплата уже получена – спасибо!')
       : c.cash
       ? t('Norēķināties varēsiet skaidrā naudā uz vietas pēc apmeklējuma.', 'You will pay in cash on site after your visit.',
